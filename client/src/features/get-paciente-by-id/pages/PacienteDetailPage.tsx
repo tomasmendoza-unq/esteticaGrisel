@@ -27,6 +27,7 @@ import { APP_PATHS } from "../../../app/router/app-routes";
 import { ModalEditPaciente } from "../../edit-paciente/components/ModalEditPaciente";
 import { ConfirmDeletePacienteModal } from "../../delete-paciente/components/ConfirmDeletePacienteModal";
 import { EvaluacionCosmetologicaCard } from "../../get-evaluaciones-paciente/components/EvaluacionCosmetologicaCard";
+import { SesionesHistorialCard } from "../../get-sesiones-paciente/components/SesionesHistorialCard";
 
 function formatFechaNacimiento(value?: string): string {
     if (!value) {
@@ -320,6 +321,8 @@ export function PacienteDetailPage() {
             </Card>
 
             <EvaluacionCosmetologicaCard pacienteId={paciente.id} />
+
+            <SesionesHistorialCard pacienteId={paciente.id} />
 
             <ModalEditPaciente
                 pacienteId={paciente.id}
