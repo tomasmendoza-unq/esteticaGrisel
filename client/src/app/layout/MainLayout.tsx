@@ -4,6 +4,7 @@ import {
     AppShell,
     Breadcrumbs,
     Burger,
+    Button,
     Group,
     NavLink,
     Stack,
@@ -11,8 +12,9 @@ import {
     Title,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconHeartRateMonitor, IconUsers } from "@tabler/icons-react";
+import { IconHeartRateMonitor, IconLogout, IconUsers } from "@tabler/icons-react";
 import { Link, Outlet, useLocation } from "react-router";
+import { useAuth0 } from "@auth0/auth0-react";
 import { APP_PATHS } from "../router/app-routes";
 import { useRouteMeta } from "../../core/routes";
 
@@ -20,6 +22,7 @@ export function MainLayout() {
     const [opened, { toggle, close }] = useDisclosure();
     const location = useLocation();
     const { breadcrumbs, pageTitle } = useRouteMeta("Estética Grisel");
+    const { logout, user } = useAuth0();
 
     useEffect(() => {
         document.title = `${pageTitle} | Estética Grisel`;
@@ -58,6 +61,35 @@ export function MainLayout() {
                         >
                             Estética Grisel
                         </Text>
+                    </Group>
+                    <Group gap="xs">
+                        <Text
+                            size="xs"
+                            c="dimmed"
+                            style={{
+                                maxWidth: 180,
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                                whiteSpace: "nowrap",
+                            }}
+                        >
+                            {user?.name || user?.email}
+                        </Text>
+                        <Button
+                            size="xs"
+                            variant="light"
+                            color="pink"
+                            leftSection={<IconLogout size={14} />}
+                            onClick={() =>
+                                void logout({
+                                    logoutParams: {
+                                        returnTo: window.location.origin,
+                                    },
+                                })
+                            }
+                        >
+                            Cerrar sesión
+                        </Button>
                     </Group>
                 </Group>
             </AppShell.Header>

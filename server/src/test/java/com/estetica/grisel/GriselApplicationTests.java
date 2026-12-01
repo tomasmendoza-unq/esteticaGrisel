@@ -1,10 +1,9 @@
 package com.estetica.grisel;
 
+import com.estetica.grisel.core.BaseIntegrationTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class GriselApplicationTests {
+class GriselApplicationTests extends BaseIntegrationTest {
 
 	@Test
 	void contextLoads() {
