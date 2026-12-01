@@ -14,6 +14,14 @@ export interface SesionApiResponse {
   productosAplicados: string | null;
   sugerenciasDomiciliarias: string | null;
   observaciones: string | null;
+  fotos: SesionFotoApiResponse[];
+}
+
+export interface SesionFotoApiResponse {
+  id: string;
+  url: string;
+  etiqueta: string | null;
+  createdAt: string;
 }
 
 export interface SesionApiErrorResponse {

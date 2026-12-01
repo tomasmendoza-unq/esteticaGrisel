@@ -7,4 +7,7 @@ export const PACIENTES_URLS = {
     `/api/v1/pacientes/${pacienteId}/sesiones`,
   SESION: (pacienteId: string, sesionId: string) =>
     `/api/v1/pacientes/${pacienteId}/sesiones/${sesionId}`,
+  SESION_FOTOS: (sesionId: string) => `/api/v1/sesiones/${sesionId}/fotos`,
+  SESION_FOTO: (sesionId: string, fotoId: string) =>
+    `/api/v1/sesiones/${sesionId}/fotos/${fotoId}`,
 } as const;
