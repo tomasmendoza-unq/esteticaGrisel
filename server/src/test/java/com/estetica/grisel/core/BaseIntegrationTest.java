@@ -15,7 +15,8 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 @Import({
         FixturePaciente.class,
         ResetService.class,
-        TestMediaStorageConfiguration.class
+        TestMediaStorageConfiguration.class,
+        TestSecurityConfiguration.class
 })
 @ActiveProfiles("test")
 public abstract class BaseIntegrationTest {
