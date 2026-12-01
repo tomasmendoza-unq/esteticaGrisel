@@ -26,6 +26,7 @@ import { useGetPacienteById } from "../hooks/use-get-paciente-by-id";
 import { APP_PATHS } from "../../../app/router/app-routes";
 import { ModalEditPaciente } from "../../edit-paciente/components/ModalEditPaciente";
 import { ConfirmDeletePacienteModal } from "../../delete-paciente/components/ConfirmDeletePacienteModal";
+import { EvaluacionCosmetologicaCard } from "../../get-evaluaciones-paciente/components/EvaluacionCosmetologicaCard";
 
 function formatFechaNacimiento(value?: string): string {
     if (!value) {
@@ -317,6 +318,8 @@ export function PacienteDetailPage() {
                     </SimpleGrid>
                 </Stack>
             </Card>
+
+            <EvaluacionCosmetologicaCard pacienteId={paciente.id} />
 
             <ModalEditPaciente
                 pacienteId={paciente.id}

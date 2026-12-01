@@ -8,7 +8,7 @@ Establecer un unico punto de entrada para construir formularios del cliente. Las
 
 - Migrar los formularios de alta y edicion de pacientes.
 - Mantener los contratos y servicios existentes del backend; este cambio no modifica el servidor.
-- Centralizar controles comunes: texto, email, fecha, area de texto, etiquetas y switches.
+- Centralizar controles comunes: texto, email, fecha, area de texto, etiquetas, switches, selects, controles segmentados y grupos de chips.
 - Soportar validaciones declarativas, valores iniciales, campos condicionales y disposicion responsive.
 - Reutilizar `notifyHandler` para informar el resultado de cada envio.
 
@@ -38,7 +38,7 @@ interface SimpleFormProps<TValues, TRequest, TResponse> {
 }
 ```
 
-`SimpleFormDefinition<TValues>` contiene `initialValues` y una lista de campos tipados. Las rutas de campo deben corresponder a propiedades de `TValues`; los campos de tipo `tags` trabajan con listas de strings. La configuracion admite reglas de validacion y `visibleWhen` para casos como detalle de medicacion o alergias.
+`SimpleFormDefinition<TValues>` contiene `initialValues` y una lista de campos tipados. Las rutas de campo deben corresponder a propiedades de `TValues`; los campos de tipo `tags` y `chips` trabajan con listas de strings. La configuracion admite opciones tipadas, descripciones dependientes del valor, grupos de opciones, reglas de validacion y `visibleWhen` para casos como detalle de medicacion o alergias.
 
 La API final puede variar para seguir los patrones de Mantine y TypeScript del repositorio, pero debe preservar el flujo de capas anterior y evitar que el adapter se use para inferir la UI.
 
@@ -61,6 +61,7 @@ La API final puede variar para seguir los patrones de Mantine y TypeScript del r
 ## Criterios de aceptacion
 
 - Alta y edicion de pacientes se renderizan desde definiciones `form` y el mismo `SimpleForm`.
+- La creacion de FC-01 puede declarar selects, controles segmentados con descripciones y chips multiseleccionados agrupados usando el mismo `SimpleForm`.
 - Cada formulario conserva su adapter tipado y el request resultante coincide exactamente con el DTO del backend.
 - Validacion, estado de envio, notificaciones y acciones de cancelar/exito funcionan sin duplicar logica de UI entre features.
 - El build y el lint del cliente pasan; las advertencias preexistentes deben identificarse por separado.

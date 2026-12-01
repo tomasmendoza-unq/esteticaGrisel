@@ -154,8 +154,8 @@ Extiende `BaseEntity`:
    * **Response (`201 Created` — `EvaluacionResponseDTO`):**
      ```json
      {
-       "id": 1,
-       "pacienteId": 12,
+       "id": "d5bcf35f-53e7-4a2d-b61f-31a381c11901",
+       "pacienteId": "9e07e136-733a-45b7-812f-8f31c083a10d",
        "fechaEvaluacion": "2026-12-01",
        "fototipo": "TIPO_III",
        "escalaGlogau": "GRADO_II",
