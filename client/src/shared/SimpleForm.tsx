@@ -1,13 +1,18 @@
 import { Fragment, useState } from 'react';
 import {
   Button,
+  Chip,
   Divider,
   Grid,
   Group,
+  Input,
+  Select,
+  SegmentedControl,
   Stack,
   Switch,
   TagsInput,
   Textarea,
+  Text,
   TextInput,
 } from '@mantine/core';
 import { useForm, type FormValidateInput, type LooseKeys } from '@mantine/form';
@@ -20,7 +25,20 @@ export type SimpleFormFieldType =
   | 'date'
   | 'textarea'
   | 'tags'
-  | 'switch';
+  | 'switch'
+  | 'select'
+  | 'segmented'
+  | 'chips';
+
+export interface SimpleFormOption {
+  value: string;
+  label: string;
+}
+
+export interface SimpleFormOptionGroup {
+  label: string;
+  options: readonly SimpleFormOption[];
+}
 
 export interface SimpleFormField<TValues extends Record<string, any>> {
   name: LooseKeys<TValues>;
@@ -30,6 +48,9 @@ export interface SimpleFormField<TValues extends Record<string, any>> {
   placeholder?: string;
   required?: boolean;
   clearable?: boolean;
+  data?: readonly SimpleFormOption[];
+  groups?: readonly SimpleFormOptionGroup[];
+  descriptionByValue?: Record<string, string>;
   valueFormat?: string;
   maxDate?: Date | string;
   minRows?: number;
@@ -124,6 +145,8 @@ export function SimpleForm<
               field.type === 'switch'
                 ? form.getInputProps(field.name, { type: 'checkbox' })
                 : form.getInputProps(field.name);
+            const selectedDescription =
+              field.descriptionByValue?.[String(inputProps.value ?? '')];
             const previousSection = visibleFields[index - 1]?.section;
 
             return (
@@ -178,6 +201,78 @@ export function SimpleForm<
                       withAsterisk={field.required}
                       {...inputProps}
                     />
+                  )}
+                  {field.type === 'select' && (
+                    <Select
+                      label={field.label}
+                      placeholder={field.placeholder}
+                      data={[...(field.data ?? [])]}
+                      description={selectedDescription}
+                      clearable={field.clearable}
+                      withAsterisk={field.required}
+                      {...inputProps}
+                    />
+                  )}
+                  {field.type === 'segmented' && (
+                    <Input.Wrapper
+                      label={field.label}
+                      error={form.errors[field.name]}
+                      withAsterisk={field.required}
+                    >
+                      <Stack gap="xs">
+                        <SegmentedControl
+                          data={[...(field.data ?? [])]}
+                          color="pink"
+                          fullWidth
+                          value={inputProps.value ?? ''}
+                          onChange={inputProps.onChange}
+                        />
+                        {selectedDescription && (
+                          <Text size="xs" c="dimmed">
+                            {selectedDescription}
+                          </Text>
+                        )}
+                      </Stack>
+                    </Input.Wrapper>
+                  )}
+                  {field.type === 'chips' && (
+                    <Input.Wrapper
+                      label={field.label}
+                      error={form.errors[field.name]}
+                      withAsterisk={field.required}
+                    >
+                      <Chip.Group
+                        multiple
+                        value={inputProps.value ?? []}
+                        onChange={inputProps.onChange}
+                      >
+                        <Stack gap="md">
+                          {(field.groups ?? [
+                            { label: '', options: field.data ?? [] },
+                          ]).map((group) => (
+                            <Stack key={group.label || 'options'} gap="xs">
+                              {group.label && (
+                                <Text size="sm" fw={500}>
+                                  {group.label}
+                                </Text>
+                              )}
+                              <Group gap="xs">
+                                {group.options.map((option) => (
+                                  <Chip
+                                    key={option.value}
+                                    value={option.value}
+                                    color="pink"
+                                    size="md"
+                                  >
+                                    {option.label}
+                                  </Chip>
+                                ))}
+                              </Group>
+                            </Stack>
+                          ))}
+                        </Stack>
+                      </Chip.Group>
+                    </Input.Wrapper>
                   )}
                   {field.type === 'switch' && (
                     <Switch
