@@ -4,6 +4,8 @@ import { MainLayout } from "../layout/MainLayout";
 import { PacientesPanel } from "../../views/pacientes/PacientesPanel";
 import { PacienteDetailViewPage } from "../../views/pacientes/pages/PacienteDetailViewPage";
 import { NotFoundPage } from "../../views/notFound/NotFoundPage";
+import { Auth0ProviderWithNavigate } from "../../core/auth/Auth0ProviderWithNavigate";
+import { ProtectedRoute } from "../../core/auth/ProtectedRoute";
 
 export const APP_PATHS = {
     ROOT: "/",
@@ -14,7 +16,13 @@ export const APP_PATHS = {
 export const appRoutes = defineRoutes([
     {
         path: APP_PATHS.ROOT,
-        element: <MainLayout />,
+        element: (
+            <Auth0ProviderWithNavigate>
+                <ProtectedRoute>
+                    <MainLayout />
+                </ProtectedRoute>
+            </Auth0ProviderWithNavigate>
+        ),
         handle: {
             breadcrumb: "Inicio",
             hideBreadcrumb: true,
