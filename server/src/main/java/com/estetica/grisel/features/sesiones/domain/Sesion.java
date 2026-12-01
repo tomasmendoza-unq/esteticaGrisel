@@ -2,12 +2,15 @@ package com.estetica.grisel.features.sesiones.domain;
 
 import com.estetica.grisel.features.pacientes.domain.Paciente;
 import com.estetica.grisel.shared.domain.BaseEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,6 +19,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(
@@ -50,6 +55,11 @@ public class Sesion extends BaseEntity {
 
     @Column(columnDefinition = "TEXT")
     private String observaciones;
+
+    @OneToMany(mappedBy = "sesion", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("orden ASC, createdAt ASC")
+    @Builder.Default
+    private List<SesionFoto> fotos = new ArrayList<>();
 
     public void update(Sesion updated) {
         this.fechaSesion = updated.getFechaSesion();

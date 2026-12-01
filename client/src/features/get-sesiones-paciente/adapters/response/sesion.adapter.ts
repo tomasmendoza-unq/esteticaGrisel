@@ -10,6 +10,12 @@ export function toSesionDomain(dto: SesionApiResponse): Sesion {
     productosAplicados: dto.productosAplicados ?? undefined,
     sugerenciasDomiciliarias: dto.sugerenciasDomiciliarias ?? undefined,
     observaciones: dto.observaciones ?? undefined,
+    fotos: dto.fotos.map((foto) => ({
+      id: foto.id,
+      url: foto.url,
+      etiqueta: foto.etiqueta ?? undefined,
+      createdAt: foto.createdAt,
+    })),
   };
 }
 

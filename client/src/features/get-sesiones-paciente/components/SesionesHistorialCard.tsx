@@ -16,8 +16,10 @@ import { useDisclosure } from '@mantine/hooks';
 import { IconAlertCircle, IconEdit, IconPlus } from '@tabler/icons-react';
 import { ModalCreateSesion } from '../../add-sesion/components/ModalCreateSesion';
 import { ModalEditSesion } from '../../edit-sesion/components/ModalEditSesion';
+import { UploadSesionFotoButton } from '../../upload-sesion-foto/components/UploadSesionFotoButton';
 import type { Sesion } from '../domain/sesion';
 import { useGetSesionesPaciente } from '../hooks/use-get-sesiones';
+import { SesionFotosGallery } from './SesionFotosGallery';
 
 interface SesionesHistorialCardProps {
   pacienteId: string;
@@ -48,10 +50,12 @@ function SessionTextField({
 }
 
 function SessionCard({
+  pacienteId,
   sesion,
   isLatest,
   onEdit,
 }: {
+  pacienteId: string;
   sesion: Sesion;
   isLatest: boolean;
   onEdit: () => void;
@@ -105,15 +109,27 @@ function SessionCard({
           />
         )}
 
-        <Paper
-          withBorder
-          p="sm"
-          radius="sm"
-          style={{ borderStyle: 'dashed' }}
-        >
-          <Text size="xs" c="dimmed" style={{ overflowWrap: 'anywhere' }}>
-            Galería de fotos de la sesión (disponible en el próximo módulo)
-          </Text>
+        <Paper withBorder p="sm" radius="sm">
+          <Stack gap="sm">
+            <Group justify="space-between" align="center">
+              <Text size="sm" fw={600}>
+                Fotografías
+              </Text>
+              <Text size="xs" c="dimmed">
+                {sesion.fotos.length}/10
+              </Text>
+            </Group>
+            <SesionFotosGallery
+              pacienteId={pacienteId}
+              sesionId={sesion.id}
+              fotos={sesion.fotos}
+            />
+            <UploadSesionFotoButton
+              pacienteId={pacienteId}
+              sesionId={sesion.id}
+              fotosCount={sesion.fotos.length}
+            />
+          </Stack>
         </Paper>
       </Stack>
     </Paper>
@@ -196,6 +212,7 @@ export function SesionesHistorialCard({
               {sesiones.map((sesion, index) => (
                 <SessionCard
                   key={sesion.id}
+                  pacienteId={pacienteId}
                   sesion={sesion}
                   isLatest={index === 0}
                   onEdit={() => setSesionToEdit(sesion)}

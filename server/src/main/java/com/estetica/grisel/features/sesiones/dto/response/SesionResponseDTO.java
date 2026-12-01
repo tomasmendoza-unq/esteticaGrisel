@@ -3,6 +3,7 @@ package com.estetica.grisel.features.sesiones.dto.response;
 import com.estetica.grisel.features.sesiones.domain.Sesion;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 public record SesionResponseDTO(
@@ -12,7 +13,8 @@ public record SesionResponseDTO(
         String procedimientosRealizados,
         String productosAplicados,
         String sugerenciasDomiciliarias,
-        String observaciones
+        String observaciones,
+        List<SesionFotoResponseDTO> fotos
 ) {
 
     public static SesionResponseDTO from(Sesion sesion) {
@@ -23,7 +25,10 @@ public record SesionResponseDTO(
                 sesion.getProcedimientosRealizados(),
                 sesion.getProductosAplicados(),
                 sesion.getSugerenciasDomiciliarias(),
-                sesion.getObservaciones()
+                sesion.getObservaciones(),
+                sesion.getFotos().stream()
+                        .map(SesionFotoResponseDTO::from)
+                        .toList()
         );
     }
 }

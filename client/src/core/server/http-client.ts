@@ -5,4 +5,11 @@ const http = createHttpClient({
   enableLogger: import.meta.env.DEV,
 });
 
+http.interceptors.request.use((config) => {
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+    config.headers.delete('Content-Type');
+  }
+  return config;
+});
+
 export default http;
