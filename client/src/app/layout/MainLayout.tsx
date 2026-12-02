@@ -6,13 +6,14 @@ import {
     Burger,
     Button,
     Group,
+    Image,
     NavLink,
     Stack,
     Text,
     Title,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconHeartRateMonitor, IconLogout, IconUsers } from "@tabler/icons-react";
+import { IconLogout, IconUsers } from "@tabler/icons-react";
 import { Link, Outlet, useLocation } from "react-router";
 import { useAuth0 } from "@auth0/auth0-react";
 import { APP_PATHS } from "../router/app-routes";
@@ -56,9 +57,12 @@ export function MainLayout() {
                                 hiddenFrom="sm"
                                 size="sm"
                             />
-                            <IconHeartRateMonitor
-                                size={24}
-                                color="var(--mantine-color-pink-6)"
+                            <Image
+                                src="https://pub-9d90c9dae70c4952a87aaca280d71948.r2.dev/pacientes/Gemini_Generated_Image_rxcskkrxcskkrxcs-Photoroom.png"
+                                alt="Logo Estética Grisel"
+                                w={40}
+                                h={40}
+                                fit="contain"
                             />
                             <Text fw={700} size="lg" truncate="end">
                                 Estética Grisel
