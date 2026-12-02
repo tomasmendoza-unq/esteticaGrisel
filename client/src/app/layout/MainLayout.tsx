@@ -28,9 +28,17 @@ export function MainLayout() {
         document.title = `${pageTitle} | Estética Grisel`;
     }, [pageTitle]);
 
+    const handleLogout = () => {
+        void logout({
+            logoutParams: {
+                returnTo: window.location.origin,
+            },
+        });
+    };
+
     return (
         <AppShell
-            header={{ height: 60 }}
+            header={{ height: { base: 104, sm: 60 } }}
             navbar={{
                 width: 250,
                 breakpoint: "sm",
@@ -39,35 +47,59 @@ export function MainLayout() {
             padding="md"
         >
             <AppShell.Header>
-                <Group
-                    h="100%"
-                    px="md"
-                    justify="space-between"
-                >
-                    <Group gap="sm">
-                        <Burger
-                            opened={opened}
-                            onClick={toggle}
-                            hiddenFrom="sm"
-                            size="sm"
-                        />
-                        <IconHeartRateMonitor
-                            size={24}
-                            color="var(--mantine-color-pink-6)"
-                        />
-                        <Text
-                            fw={700}
-                            size="lg"
-                        >
-                            Estética Grisel
-                        </Text>
+                <Stack h="100%" justify="center" gap="xs" px="md">
+                    <Group h={40} justify="space-between" wrap="nowrap">
+                        <Group gap="sm" wrap="nowrap">
+                            <Burger
+                                opened={opened}
+                                onClick={toggle}
+                                hiddenFrom="sm"
+                                size="sm"
+                            />
+                            <IconHeartRateMonitor
+                                size={24}
+                                color="var(--mantine-color-pink-6)"
+                            />
+                            <Text fw={700} size="lg" truncate="end">
+                                Estética Grisel
+                            </Text>
+                        </Group>
+                        <Group gap="xs" visibleFrom="sm" wrap="nowrap">
+                            <Text
+                                size="xs"
+                                c="dimmed"
+                                style={{
+                                    maxWidth: 180,
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
+                                    whiteSpace: "nowrap",
+                                }}
+                            >
+                                {user?.name || user?.email}
+                            </Text>
+                            <Button
+                                size="xs"
+                                variant="light"
+                                color="pink"
+                                leftSection={<IconLogout size={14} />}
+                                onClick={handleLogout}
+                            >
+                                Cerrar sesión
+                            </Button>
+                        </Group>
                     </Group>
-                    <Group gap="xs">
+                    <Group
+                        h={32}
+                        hiddenFrom="sm"
+                        justify="space-between"
+                        wrap="nowrap"
+                    >
                         <Text
                             size="xs"
                             c="dimmed"
                             style={{
-                                maxWidth: 180,
+                                flex: 1,
+                                minWidth: 0,
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
@@ -80,18 +112,12 @@ export function MainLayout() {
                             variant="light"
                             color="pink"
                             leftSection={<IconLogout size={14} />}
-                            onClick={() =>
-                                void logout({
-                                    logoutParams: {
-                                        returnTo: window.location.origin,
-                                    },
-                                })
-                            }
+                            onClick={handleLogout}
                         >
                             Cerrar sesión
                         </Button>
                     </Group>
-                </Group>
+                </Stack>
             </AppShell.Header>
 
             <AppShell.Navbar p="md">

@@ -5,6 +5,8 @@ import {
     Center,
     Group,
     Loader,
+    SimpleGrid,
+    Stack,
     Table,
     Text,
     Tooltip,
@@ -27,6 +29,75 @@ interface PacientesTableProps {
     onDelete: (paciente: Pacient) => void;
 }
 
+interface PacienteActionsProps
+    extends Pick<
+        PacientesTableProps,
+        "onViewDetail" | "onEdit" | "onDelete"
+    > {
+    paciente: Pacient;
+    touchTarget?: boolean;
+}
+
+function PacienteActions({
+    paciente,
+    onViewDetail,
+    onEdit,
+    onDelete,
+    touchTarget = false,
+}: PacienteActionsProps) {
+    return (
+        <Group gap="xs" justify="flex-end" wrap="nowrap">
+            <Tooltip label="Contactar por WhatsApp">
+                <ActionIcon
+                    component="a"
+                    href={paciente.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="light"
+                    color="green"
+                    aria-label="WhatsApp"
+                    size={touchTarget ? 44 : undefined}
+                >
+                    <IconBrandWhatsapp size={16} />
+                </ActionIcon>
+            </Tooltip>
+            <Tooltip label="Ver ficha clínica">
+                <ActionIcon
+                    variant="light"
+                    color="blue"
+                    aria-label="Ver ficha"
+                    onClick={() => onViewDetail(paciente.id)}
+                    size={touchTarget ? 44 : undefined}
+                >
+                    <IconEye size={16} />
+                </ActionIcon>
+            </Tooltip>
+            <Tooltip label="Editar">
+                <ActionIcon
+                    variant="light"
+                    color="gray"
+                    aria-label="Editar"
+                    onClick={() => onEdit(paciente.id)}
+                    size={touchTarget ? 44 : undefined}
+                >
+                    <IconEdit size={16} />
+                </ActionIcon>
+            </Tooltip>
+            <Tooltip label="Eliminar">
+                <ActionIcon
+                    variant="light"
+                    color="red"
+                    aria-label="Eliminar"
+                    onClick={() => onDelete(paciente)}
+                    size={touchTarget ? 44 : undefined}
+                >
+                    <IconTrash size={16} />
+                </ActionIcon>
+            </Tooltip>
+        </Group>
+    );
+}
+
 export function PacientesTable({
     pacientes,
     isLoading,
@@ -35,17 +106,19 @@ export function PacientesTable({
     onEdit,
     onDelete,
 }: PacientesTableProps) {
-    return (
-        <Card
-            withBorder
-            radius="md"
-            p={0}
-        >
-            {isLoading ? (
+    if (isLoading) {
+        return (
+            <Card withBorder radius="md" p={0}>
                 <Center py="xl">
                     <Loader color="pink" />
                 </Center>
-            ) : pacientes.length === 0 ? (
+            </Card>
+        );
+    }
+
+    if (pacientes.length === 0) {
+        return (
+            <Card withBorder radius="md" p={0}>
                 <Center py="xl">
                     <Text c="dimmed">
                         {hasSearchFilter
@@ -53,12 +126,80 @@ export function PacientesTable({
                             : "Todavía no hay pacientes registrados."}
                     </Text>
                 </Center>
-            ) : (
+            </Card>
+        );
+    }
+
+    return (
+        <>
+            <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm" hiddenFrom="sm">
+                {pacientes.map((paciente) => (
+                    <Card key={paciente.id} withBorder radius="md" p="md">
+                        <Stack gap="sm">
+                            <Stack gap={2}>
+                                <Text fw={600}>{paciente.nombreCompleto}</Text>
+                                {paciente.email && (
+                                    <Text
+                                        size="sm"
+                                        c="dimmed"
+                                        style={{ overflowWrap: "anywhere" }}
+                                    >
+                                        {paciente.email}
+                                    </Text>
+                                )}
+                            </Stack>
+
+                            <SimpleGrid cols={2} spacing="xs">
+                                <Stack gap={2}>
+                                    <Text size="xs" c="dimmed">
+                                        DNI
+                                    </Text>
+                                    <Text size="sm">{paciente.dni || "—"}</Text>
+                                </Stack>
+                                <Stack gap={2}>
+                                    <Text size="xs" c="dimmed">
+                                        Teléfono
+                                    </Text>
+                                    <Text size="sm">{paciente.telefono}</Text>
+                                </Stack>
+                            </SimpleGrid>
+
+                            {paciente.tieneAlertasClinicas ? (
+                                <Badge
+                                    w="fit-content"
+                                    color="orange"
+                                    variant="light"
+                                    leftSection={
+                                        <IconAlertTriangle size={12} />
+                                    }
+                                >
+                                    Con alertas clínicas
+                                </Badge>
+                            ) : (
+                                <Badge
+                                    w="fit-content"
+                                    color="teal"
+                                    variant="light"
+                                >
+                                    Sin alertas
+                                </Badge>
+                            )}
+
+                            <PacienteActions
+                                paciente={paciente}
+                                onViewDetail={onViewDetail}
+                                onEdit={onEdit}
+                                onDelete={onDelete}
+                                touchTarget
+                            />
+                        </Stack>
+                    </Card>
+                ))}
+            </SimpleGrid>
+
+            <Card withBorder radius="md" p={0} visibleFrom="sm">
                 <Table.ScrollContainer minWidth={680}>
-                    <Table
-                        verticalSpacing="sm"
-                        highlightOnHover
-                    >
+                    <Table verticalSpacing="sm" highlightOnHover>
                         <Table.Thead>
                             <Table.Tr>
                                 <Table.Th>Paciente</Table.Th>
@@ -76,10 +217,7 @@ export function PacientesTable({
                                             {paciente.nombreCompleto}
                                         </Text>
                                         {paciente.email && (
-                                            <Text
-                                                size="xs"
-                                                c="dimmed"
-                                            >
+                                            <Text size="xs" c="dimmed">
                                                 {paciente.email}
                                             </Text>
                                         )}
@@ -109,71 +247,19 @@ export function PacientesTable({
                                         )}
                                     </Table.Td>
                                     <Table.Td>
-                                        <Group
-                                            gap="xs"
-                                            justify="flex-end"
-                                        >
-                                            <Tooltip label="Contactar por WhatsApp">
-                                                <ActionIcon
-                                                    component="a"
-                                                    href={paciente.whatsappUrl}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    variant="light"
-                                                    color="green"
-                                                    aria-label="WhatsApp"
-                                                >
-                                                    <IconBrandWhatsapp
-                                                        size={16}
-                                                    />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                            <Tooltip label="Ver ficha clínica">
-                                                <ActionIcon
-                                                    variant="light"
-                                                    color="blue"
-                                                    aria-label="Ver ficha"
-                                                    onClick={() =>
-                                                        onViewDetail(
-                                                            paciente.id,
-                                                        )
-                                                    }
-                                                >
-                                                    <IconEye size={16} />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                            <Tooltip label="Editar">
-                                                <ActionIcon
-                                                    variant="light"
-                                                    color="gray"
-                                                    aria-label="Editar"
-                                                    onClick={() =>
-                                                        onEdit(paciente.id)
-                                                    }
-                                                >
-                                                    <IconEdit size={16} />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                            <Tooltip label="Eliminar">
-                                                <ActionIcon
-                                                    variant="light"
-                                                    color="red"
-                                                    aria-label="Eliminar"
-                                                    onClick={() =>
-                                                        onDelete(paciente)
-                                                    }
-                                                >
-                                                    <IconTrash size={16} />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                        </Group>
+                                        <PacienteActions
+                                            paciente={paciente}
+                                            onViewDetail={onViewDetail}
+                                            onEdit={onEdit}
+                                            onDelete={onDelete}
+                                        />
                                     </Table.Td>
                                 </Table.Tr>
                             ))}
                         </Table.Tbody>
                     </Table>
                 </Table.ScrollContainer>
-            )}
-        </Card>
+            </Card>
+        </>
     );
 }
