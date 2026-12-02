@@ -28,6 +28,7 @@ import { ModalEditPaciente } from "../../edit-paciente/components/ModalEditPacie
 import { ConfirmDeletePacienteModal } from "../../delete-paciente/components/ConfirmDeletePacienteModal";
 import { EvaluacionCosmetologicaCard } from "../../get-evaluaciones-paciente/components/EvaluacionCosmetologicaCard";
 import { SesionesHistorialCard } from "../../get-sesiones-paciente/components/SesionesHistorialCard";
+import { SendRoutineWhatsAppButton } from "../../get-sesiones-paciente/components/SendRoutineWhatsAppButton";
 
 function formatFechaNacimiento(value?: string): string {
     if (!value) {
@@ -113,6 +114,12 @@ export function PacienteDetailPage() {
                     >
                         WhatsApp
                     </Button>
+                    <SendRoutineWhatsAppButton
+                        pacienteId={paciente.id}
+                        nombre={paciente.nombre}
+                        apellido={paciente.apellido}
+                        telefono={paciente.telefono}
+                    />
                     <Button
                         color="pink"
                         leftSection={<IconEdit size={16} />}
