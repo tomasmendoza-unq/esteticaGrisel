@@ -154,8 +154,7 @@ export function PacienteDetailPage() {
                                 size="sm"
                                 c="dimmed"
                             >
-                                DNI: {paciente.dni || "No registrado"} · Tel:{" "}
-                                {paciente.telefono}
+                                Tel: {paciente.telefono}
                             </Text>
                         </div>
                         {anamnesis.embarazoOLactancia && (

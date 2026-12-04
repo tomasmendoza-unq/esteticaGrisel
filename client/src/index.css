@@ -5,3 +5,17 @@ body,
     margin: 0;
     padding: 0;
 }
+
+.patient-record {
+    cursor: pointer;
+    transition: background-color 120ms ease;
+}
+
+.patient-record:hover {
+    background-color: var(--mantine-color-gray-0);
+}
+
+.patient-record:focus-visible {
+    outline: 2px solid var(--mantine-color-pink-6);
+    outline-offset: -2px;
+}

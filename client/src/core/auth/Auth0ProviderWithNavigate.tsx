@@ -12,11 +12,15 @@ export function Auth0ProviderWithNavigate({
   children,
 }: Auth0ProviderWithNavigateProps) {
   const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_URL;
   const domain = import.meta.env.VITE_AUTH0_DOMAIN;
   const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID;
   const audience = import.meta.env.VITE_AUTH0_AUDIENCE;
   const missingVariables: string[] = [];
 
+  if (!apiUrl) {
+    missingVariables.push('VITE_API_URL');
+  }
   if (!domain) {
     missingVariables.push('VITE_AUTH0_DOMAIN');
   }
@@ -30,10 +34,10 @@ export function Auth0ProviderWithNavigate({
   if (missingVariables.length > 0) {
     return (
       <Center mih="100vh" p="md">
-        <Alert color="red" title="Falta configurar Auth0">
+        <Alert color="red" title="Falta configuración del frontend">
           <Stack gap="xs">
             <Text size="sm">
-            Definí estas variables en <code>client/.env</code> para iniciar la aplicación:
+              Configurá estas variables de entorno para iniciar la aplicación:
             </Text>
             <Text size="sm" ff="monospace">
               {missingVariables.join(', ')}

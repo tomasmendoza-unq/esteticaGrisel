@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> {
                     authorize
                             .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                            .requestMatchers("/actuator/health").permitAll();
+                            .requestMatchers("/actuator/health", "/health").permitAll();
                     if (environment.acceptsProfiles(Profiles.of("dev"))) {
                         authorize.requestMatchers(
                                 "/v3/api-docs/**",

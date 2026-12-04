@@ -9,7 +9,7 @@ interface SearchPacienteProps {
 export function SearchPaciente({ value, onChange }: SearchPacienteProps) {
   return (
     <TextInput
-      placeholder="Buscar por nombre, apellido o DNI..."
+      placeholder="Buscar por nombre, apellido o teléfono..."
       leftSection={<IconSearch size={16} />}
       value={value}
       onChange={(e) => onChange(e.currentTarget.value)}

@@ -210,6 +210,7 @@ export function SimpleForm<
                       description={selectedDescription}
                       clearable={field.clearable}
                       withAsterisk={field.required}
+                      comboboxProps={{ withinPortal: false }}
                       {...inputProps}
                     />
                   )}
