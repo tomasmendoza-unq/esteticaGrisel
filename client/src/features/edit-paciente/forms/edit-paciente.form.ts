@@ -11,10 +11,6 @@ export function createEditPacienteForm(
         value.trim().length < 2 ? 'El nombre es obligatorio' : null,
       apellido: (value) =>
         value.trim().length < 2 ? 'El apellido es obligatorio' : null,
-      dni: (value) =>
-        value.trim() && !/^[0-9]{1,8}$/.test(value.trim())
-          ? 'El DNI debe contener solo números y tener como máximo 8 dígitos.'
-          : null,
       telefono: (value) =>
         value.trim().length < 6 ? 'Ingresá un teléfono válido' : null,
       email: (value) =>
@@ -37,11 +33,6 @@ export function createEditPacienteForm(
         type: 'text',
         label: 'Apellido',
         required: true,
-      },
-      {
-        name: 'dni',
-        type: 'text',
-        label: 'DNI',
       },
       {
         name: 'telefono',

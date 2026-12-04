@@ -29,7 +29,6 @@ export function ModalEditPaciente({
     ? {
         nombre: paciente.nombre,
         apellido: paciente.apellido,
-        dni: paciente.dni?.replace(/\D/g, '') ?? '',
         telefono: paciente.telefono,
         email: paciente.email ?? '',
         fechaNacimiento: paciente.fechaNacimiento ?? null,

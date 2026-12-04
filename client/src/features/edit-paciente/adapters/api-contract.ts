@@ -6,7 +6,6 @@ import type {
 export interface UpdatePacienteApiRequest {
   nombre: string;
   apellido: string;
-  dni?: string;
   telefono: string;
   email?: string;
   fechaNacimiento?: string;

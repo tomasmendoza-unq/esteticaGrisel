@@ -9,7 +9,6 @@ export function toCreatePacienteApiRequest(
     return {
         nombre: values.nombre.trim(),
         apellido: values.apellido.trim(),
-        dni: values.dni.trim(),
         telefono: values.telefono.trim(),
         fechaNacimiento: values.fechaNacimiento ?? "",
         email: values.email.trim(),

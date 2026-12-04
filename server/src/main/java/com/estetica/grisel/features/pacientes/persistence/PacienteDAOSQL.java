@@ -10,17 +10,13 @@ import java.util.UUID;
 
 public interface PacienteDAOSQL extends JpaRepository<Paciente, UUID> {
 
-    boolean existsByDni(String dni);
-
-    boolean existsByDniAndIdNot(String dni, UUID id);
-
     List<Paciente> findByActivoTrueOrderByNombreApellidoAsc();
 
     @Query("""
             SELECT p FROM Paciente p
             WHERE p.activo = true
               AND (LOWER(p.nombreApellido) LIKE LOWER(CONCAT('%', :query, '%'))
-                   OR p.dni LIKE CONCAT('%', :query, '%'))
+                   OR p.telefono LIKE CONCAT('%', :query, '%'))
             ORDER BY p.nombreApellido ASC
             """)
     List<Paciente> buscarActivos(@Param("query") String query);

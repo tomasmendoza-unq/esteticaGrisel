@@ -30,7 +30,6 @@ public class FixturePaciente implements Fixture<Paciente, Paciente.PacienteBuild
         int index = sequence.getAndIncrement();
         Paciente.PacienteBuilder builder = Paciente.builder()
                 .nombreApellido("Paciente Test " + index)
-                .dni(String.valueOf(30000000 + index))
                 .fechaNacimiento(LocalDate.of(1995, 4, 18))
                 .telefono("116270" + String.format("%04d", index))
                 .email("paciente" + index + "@test.com")

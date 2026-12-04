@@ -1,6 +1,5 @@
 package com.estetica.grisel.features.pacientes.service;
 
-import com.estetica.grisel.core.exception.domain.BusinessConflictException;
 import com.estetica.grisel.core.exception.domain.ResourceNotFoundException;
 import com.estetica.grisel.features.pacientes.contracts.PacienteDataService;
 import com.estetica.grisel.features.pacientes.domain.Paciente;
@@ -38,7 +37,6 @@ public class PacienteServiceImpl implements PacienteDataService {
     @Override
     @Transactional
     public Paciente save(Paciente paciente) {
-        if(pacienteDAOSQL.existsByDni(paciente.getDni())) throw new BusinessConflictException("Ya existe otro paciente con el DNI: " + paciente.getDni());
         return pacienteDAOSQL.save(paciente);
     }
 
@@ -46,12 +44,6 @@ public class PacienteServiceImpl implements PacienteDataService {
     @Transactional
     public Paciente update(UUID id, Paciente pacienteUpdated) {
         Paciente existing = findById(id);
-
-        String dni = pacienteUpdated.getDni();
-        if (dni != null && pacienteDAOSQL.existsByDniAndIdNot(dni, id)) {
-            throw new BusinessConflictException("Ya existe otro paciente con el DNI: " + dni);
-        }
-
         existing.update(pacienteUpdated);
 
         return pacienteDAOSQL.save(existing);

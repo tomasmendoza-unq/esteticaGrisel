@@ -18,6 +18,7 @@ import {
     IconEye,
     IconTrash,
 } from "@tabler/icons-react";
+import type { KeyboardEvent } from "react";
 import type { Pacient } from "../domain/paciente";
 
 interface PacientesTableProps {
@@ -46,7 +47,13 @@ function PacienteActions({
     touchTarget = false,
 }: PacienteActionsProps) {
     return (
-        <Group gap="xs" justify="flex-end" wrap="nowrap">
+        <Group
+            gap="xs"
+            justify="flex-end"
+            wrap="nowrap"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => event.stopPropagation()}
+        >
             <Tooltip label="Contactar por WhatsApp">
                 <ActionIcon
                     component="a"
@@ -134,7 +141,26 @@ export function PacientesTable({
         <>
             <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm" hiddenFrom="sm">
                 {pacientes.map((paciente) => (
-                    <Card key={paciente.id} withBorder radius="md" p="md">
+                    <Card
+                        key={paciente.id}
+                        withBorder
+                        radius="md"
+                        p="md"
+                        className="patient-record"
+                        role="link"
+                        tabIndex={0}
+                        aria-label={`Ver ficha de ${paciente.nombreCompleto}`}
+                        onClick={() => onViewDetail(paciente.id)}
+                        onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+                            if (
+                                event.key === "Enter" &&
+                                event.target === event.currentTarget
+                            ) {
+                                event.preventDefault();
+                                onViewDetail(paciente.id);
+                            }
+                        }}
+                    >
                         <Stack gap="sm">
                             <Stack gap={2}>
                                 <Text fw={600}>{paciente.nombreCompleto}</Text>
@@ -149,20 +175,12 @@ export function PacientesTable({
                                 )}
                             </Stack>
 
-                            <SimpleGrid cols={2} spacing="xs">
-                                <Stack gap={2}>
-                                    <Text size="xs" c="dimmed">
-                                        DNI
-                                    </Text>
-                                    <Text size="sm">{paciente.dni || "—"}</Text>
-                                </Stack>
-                                <Stack gap={2}>
-                                    <Text size="xs" c="dimmed">
-                                        Teléfono
-                                    </Text>
-                                    <Text size="sm">{paciente.telefono}</Text>
-                                </Stack>
-                            </SimpleGrid>
+                            <Stack gap={2}>
+                                <Text size="xs" c="dimmed">
+                                    Teléfono
+                                </Text>
+                                <Text size="sm">{paciente.telefono}</Text>
+                            </Stack>
 
                             {paciente.tieneAlertasClinicas ? (
                                 <Badge
@@ -203,7 +221,6 @@ export function PacientesTable({
                         <Table.Thead>
                             <Table.Tr>
                                 <Table.Th>Paciente</Table.Th>
-                                <Table.Th>DNI</Table.Th>
                                 <Table.Th>Teléfono</Table.Th>
                                 <Table.Th>Anamnesis</Table.Th>
                                 <Table.Th ta="right">Acciones</Table.Th>
@@ -211,7 +228,25 @@ export function PacientesTable({
                         </Table.Thead>
                         <Table.Tbody>
                             {pacientes.map((paciente) => (
-                                <Table.Tr key={paciente.id}>
+                                <Table.Tr
+                                    key={paciente.id}
+                                    className="patient-record"
+                                    role="link"
+                                    tabIndex={0}
+                                    aria-label={`Ver ficha de ${paciente.nombreCompleto}`}
+                                    onClick={() => onViewDetail(paciente.id)}
+                                    onKeyDown={(
+                                        event: KeyboardEvent<HTMLTableRowElement>,
+                                    ) => {
+                                        if (
+                                            event.key === "Enter" &&
+                                            event.target === event.currentTarget
+                                        ) {
+                                            event.preventDefault();
+                                            onViewDetail(paciente.id);
+                                        }
+                                    }}
+                                >
                                     <Table.Td>
                                         <Text fw={500}>
                                             {paciente.nombreCompleto}
@@ -222,7 +257,6 @@ export function PacientesTable({
                                             </Text>
                                         )}
                                     </Table.Td>
-                                    <Table.Td>{paciente.dni || "—"}</Table.Td>
                                     <Table.Td>{paciente.telefono}</Table.Td>
                                     <Table.Td>
                                         {paciente.tieneAlertasClinicas ? (

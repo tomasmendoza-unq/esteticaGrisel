@@ -141,21 +141,6 @@ export const FLACIDEZ_LABELS: Record<GradoFlacidez, string> = {
 
 export const ZONA_GROUPS: readonly EvaluacionOptionGroup<ZonaTratamiento>[] = [
   {
-    label: 'Zonas faciales',
-    options: [
-      { value: 'FRENTE', label: 'Frente' },
-      { value: 'ENTRECEJO', label: 'Entrecejo' },
-      { value: 'CONTORNO_OJOS', label: 'Contorno de ojos' },
-      { value: 'POMULOS_MEJILLAS', label: 'Pómulos y mejillas' },
-      { value: 'NARIZ', label: 'Nariz' },
-      { value: 'SURCO_NASOGENIANO', label: 'Surco nasogeniano' },
-      { value: 'LABIOS_PERIBUCAL', label: 'Labios y zona peribucal' },
-      { value: 'MENTON_OVALO', label: 'Mentón y óvalo facial' },
-      { value: 'CUELLO', label: 'Cuello' },
-      { value: 'ESCOTE', label: 'Escote' },
-    ],
-  },
-  {
     label: 'Zonas corporales',
     options: [
       { value: 'BRAZOS', label: 'Brazos' },

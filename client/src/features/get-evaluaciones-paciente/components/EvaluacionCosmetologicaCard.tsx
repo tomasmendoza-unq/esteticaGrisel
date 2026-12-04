@@ -99,7 +99,7 @@ function EvaluationDetails({
         <Group gap="xs" wrap="wrap">
           {evaluacion.zonasATratar.map((zona) => (
             <Badge key={zona} variant="outline" color="pink">
-              {ZONA_LABELS[zona]}
+              {ZONA_LABELS[zona] ?? zona}
             </Badge>
           ))}
         </Group>

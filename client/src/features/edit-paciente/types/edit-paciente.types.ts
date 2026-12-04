@@ -12,7 +12,6 @@ export interface EditPacienteAnamnesisForm {
 export interface EditPacienteFormValues {
   nombre: string;
   apellido: string;
-  dni: string;
   telefono: string;
   email: string;
   fechaNacimiento: string | null;
