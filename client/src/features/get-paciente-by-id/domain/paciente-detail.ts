@@ -14,7 +14,6 @@ export interface PacienteDetail {
     nombre: string;
     apellido: string;
     nombreCompleto: string;
-    dni?: string;
     telefono: string;
     whatsappUrl: string;
     email?: string;

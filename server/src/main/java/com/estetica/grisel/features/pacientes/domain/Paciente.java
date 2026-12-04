@@ -18,10 +18,7 @@ import java.time.LocalDate;
 @Entity
 @Table(
         name = "pacientes",
-        indexes = {
-                @Index(name = "idx_pacientes_dni", columnList = "dni"),
-                @Index(name = "idx_pacientes_nombre", columnList = "nombre_apellido")
-        }
+        indexes = @Index(name = "idx_pacientes_nombre", columnList = "nombre_apellido")
 )
 @Getter
 @Setter
@@ -32,9 +29,6 @@ public class Paciente extends BaseEntity {
 
     @Column(name = "nombre_apellido", nullable = false, length = 150)
     private String nombreApellido;
-
-    @Column(unique = true, length = 20)
-    private String dni;
 
     @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;
@@ -61,7 +55,6 @@ public class Paciente extends BaseEntity {
 
     public void update(Paciente pacienteUpdated) {
         this.nombreApellido = pacienteUpdated.getNombreApellido();
-        this.dni = pacienteUpdated.getDni();
         this.fechaNacimiento = pacienteUpdated.getFechaNacimiento();
         this.telefono = pacienteUpdated.getTelefono();
         this.email = pacienteUpdated.getEmail();

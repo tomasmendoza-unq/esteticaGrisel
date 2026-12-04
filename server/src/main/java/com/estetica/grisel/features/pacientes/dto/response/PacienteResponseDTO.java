@@ -1,6 +1,5 @@
 package com.estetica.grisel.features.pacientes.dto.response;
 
-import com.estetica.grisel.features.pacientes.annotations.FormatDNI;
 import com.estetica.grisel.features.pacientes.domain.AnamnesisData;
 import com.estetica.grisel.features.pacientes.domain.Paciente;
 import com.estetica.grisel.shared.annotations.WhatsappUrl;
@@ -12,8 +11,6 @@ import java.util.UUID;
 public record PacienteResponseDTO(
         UUID id,
         String nombreApellido,
-        @FormatDNI
-        String dni,
         LocalDate fechaNacimiento,
         String telefono,
         @WhatsappUrl
@@ -29,7 +26,6 @@ public record PacienteResponseDTO(
         return new PacienteResponseDTO(
                 paciente.getId(),
                 paciente.getNombreApellido(),
-                paciente.getDni(),
                 paciente.getFechaNacimiento(),
                 paciente.getTelefono(),
                 paciente.getTelefono(),

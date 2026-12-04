@@ -14,7 +14,6 @@ export function toUpdatePacienteApiRequest(
   return {
     nombre: values.nombre.trim(),
     apellido: values.apellido.trim(),
-    dni: emptyToUndefined(values.dni),
     telefono: values.telefono.trim(),
     email: emptyToUndefined(values.email),
     fechaNacimiento: emptyToUndefined(values.fechaNacimiento),

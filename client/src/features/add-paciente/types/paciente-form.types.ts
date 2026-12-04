@@ -12,7 +12,6 @@ export interface AnamnesisFormValues {
 export interface PacienteFormValues {
     nombre: string;
     apellido: string;
-    dni: string;
     telefono: string;
     fechaNacimiento: string | null;
     email: string;

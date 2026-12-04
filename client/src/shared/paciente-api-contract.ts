@@ -12,7 +12,6 @@ export interface AnamnesisApiRequest {
 export interface PacienteApiResponse {
   id: string;
   nombreApellido: string;
-  dni: string | null;
   fechaNacimiento: string | null;
   telefono: string;
   whatsappUrl: string;

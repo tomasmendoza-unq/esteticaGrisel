@@ -2,7 +2,6 @@ package com.estetica.grisel.features.pacientes.dto.request;
 
 import com.estetica.grisel.features.pacientes.domain.AnamnesisData;
 import com.estetica.grisel.features.pacientes.domain.Paciente;
-import com.estetica.grisel.features.pacientes.annotations.ValidDNI;
 import com.estetica.grisel.shared.annotations.BlankToNull;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -20,10 +19,6 @@ public record PacienteRequestDTO(
         @Size(max = 150)
         @BlankToNull
         String apellido,
-
-        @ValidDNI
-        @BlankToNull
-        String dni,
 
         LocalDate fechaNacimiento,
 
@@ -50,7 +45,6 @@ public record PacienteRequestDTO(
         public Paciente toModel() {
                 return Paciente.builder()
                         .nombreApellido((nombre().trim() + " " + apellido().trim()).trim())
-                        .dni(dni())
                         .fechaNacimiento(fechaNacimiento())
                         .telefono(telefono())
                         .email(email())

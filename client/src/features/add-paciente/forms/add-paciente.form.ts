@@ -5,7 +5,6 @@ export const addPacienteForm: SimpleFormDefinition<PacienteFormValues> = {
   initialValues: {
     nombre: '',
     apellido: '',
-    dni: '',
     telefono: '',
     fechaNacimiento: null,
     email: '',
@@ -26,7 +25,6 @@ export const addPacienteForm: SimpleFormDefinition<PacienteFormValues> = {
     nombre: (value) => (!value.trim() ? 'El nombre es obligatorio' : null),
     apellido: (value) =>
       !value.trim() ? 'El apellido es obligatorio' : null,
-    dni: (value) => (!value.trim() ? 'El DNI es obligatorio' : null),
     telefono: (value) =>
       !value.trim() ? 'El teléfono es obligatorio' : null,
     fechaNacimiento: (value) =>
@@ -52,13 +50,6 @@ export const addPacienteForm: SimpleFormDefinition<PacienteFormValues> = {
       type: 'text',
       label: 'Apellido',
       placeholder: 'Ej. Gómez',
-      required: true,
-    },
-    {
-      name: 'dni',
-      type: 'text',
-      label: 'DNI',
-      placeholder: 'Ej. 35123456',
       required: true,
     },
     {

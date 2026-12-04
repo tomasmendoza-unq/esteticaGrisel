@@ -1,7 +1,6 @@
 package com.estetica.grisel.features.paciente.service;
 
 import com.estetica.grisel.core.BaseIntegrationTest;
-import com.estetica.grisel.core.exception.domain.BusinessConflictException;
 import com.estetica.grisel.core.exception.domain.ResourceNotFoundException;
 import com.estetica.grisel.features.pacientes.contracts.PacienteDataService;
 import com.estetica.grisel.features.pacientes.domain.Paciente;
@@ -35,17 +34,17 @@ public class PacienteServiceTest extends BaseIntegrationTest {
     }
 
     @Test
-    void buscarPacientesPorNombreODni() {
-        fixturePaciente.get(b -> b.nombreApellido("Camila Fernández").dni("38456789"));
-        fixturePaciente.get(b -> b.nombreApellido("Lucía Torres").dni("41999888"));
+    void buscarPacientesPorNombreOTelefono() {
+        fixturePaciente.get(b -> b.nombreApellido("Camila Fernández").telefono("1162701111"));
+        fixturePaciente.get(b -> b.nombreApellido("Lucía Torres").telefono("1162702222"));
 
         List<Paciente> porNombre = data.findAll("fernán");
-        List<Paciente> porDni = data.findAll("9998");
+        List<Paciente> porTelefono = data.findAll("2222");
 
         assertEquals(1, porNombre.size());
         assertEquals("Camila Fernández", porNombre.getFirst().getNombreApellido());
-        assertEquals(1, porDni.size());
-        assertEquals("Lucía Torres", porDni.getFirst().getNombreApellido());
+        assertEquals(1, porTelefono.size());
+        assertEquals("Lucía Torres", porTelefono.getFirst().getNombreApellido());
     }
 
     @Test
@@ -64,25 +63,11 @@ public class PacienteServiceTest extends BaseIntegrationTest {
     }
 
     @Test
-    void lanzarExcepcionAlGuardarDniDuplicado() {
-        fixturePaciente.get(b -> b.dni("38456789"));
-
-        Paciente duplicado = Paciente.builder()
-                .nombreApellido("Otra Persona")
-                .dni("38456789")
-                .telefono("1155556666")
-                .build();
-
-        assertThrows(BusinessConflictException.class, () -> data.save(duplicado));
-    }
-
-    @Test
     void actualizarPacienteSinDuplicarRegistros() {
-        Paciente guardado = fixturePaciente.get(b -> b.nombreApellido("Camila Fernández").dni("38456789"));
+        Paciente guardado = fixturePaciente.get(b -> b.nombreApellido("Camila Fernández"));
 
         Paciente cambios = Paciente.builder()
                 .nombreApellido("Camila Fernández López")
-                .dni("38456789")
                 .telefono("1199998888")
                 .build();
 
@@ -91,23 +76,6 @@ public class PacienteServiceTest extends BaseIntegrationTest {
         assertEquals(guardado.getId(), actualizado.getId());
         assertEquals("Camila Fernández López", actualizado.getNombreApellido());
         assertEquals(1, data.findAll(null).size());
-    }
-
-    @Test
-    void rechazarActualizacionConDniDeOtroPaciente() {
-        fixturePaciente.get(b -> b.dni("38456789"));
-        Paciente paciente = fixturePaciente.get(b -> b.dni("41999888"));
-
-        Paciente cambios = Paciente.builder()
-                .nombreApellido("Paciente actualizado")
-                .dni("38456789")
-                .telefono("1199998888")
-                .build();
-
-        assertThrows(
-                BusinessConflictException.class,
-                () -> data.update(paciente.getId(), cambios)
-        );
     }
 
     @Test

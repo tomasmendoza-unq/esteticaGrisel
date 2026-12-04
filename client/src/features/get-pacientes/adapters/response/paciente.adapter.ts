@@ -22,7 +22,6 @@ export function toPacient(dto: PacienteListApiDto): Pacient {
         nombre,
         apellido,
         nombreCompleto: dto.nombreApellido,
-        dni: dto.dni ?? undefined,
         telefono: dto.telefono,
         whatsappUrl: dto.whatsappUrl,
         email: dto.email ?? undefined,
