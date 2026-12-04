@@ -17,6 +17,7 @@ export function toPacienteDetail(dto: PacienteDetailApiDto): PacienteDetail {
     email: dto.email ?? undefined,
     fechaNacimiento: dto.fechaNacimiento ?? undefined,
     ocupacion: dto.ocupacion ?? undefined,
+    domicilio: dto.domicilio ?? undefined,
     profesionalTratante: dto.profesionalTratante ?? undefined,
     anamnesis: {
       antecedentesMedicos: anamnesis?.antecedentesMedicos ?? [],
@@ -28,6 +29,24 @@ export function toPacienteDetail(dto: PacienteDetailApiDto): PacienteDetail {
       usaMarcapasosOProtesisMetalicas:
         anamnesis?.usaMarcapasosOProtesisMetalicas ?? false,
       observacionesGenerales: anamnesis?.observacionesGenerales ?? undefined,
+      tratamientosAnteriores: anamnesis?.tratamientosAnteriores ?? [],
+      diabetes: anamnesis?.diabetes ?? false,
+      cancer: anamnesis?.cancer ?? false,
+      covid: anamnesis?.covid ?? false,
+      secuelasCovid: anamnesis?.secuelasCovid ?? undefined,
+      embarazo: anamnesis?.embarazo ?? false,
+      lactancia: anamnesis?.lactancia ?? false,
+      marcapasos: anamnesis?.marcapasos ?? false,
+      enfermedadesHormonales: anamnesis?.enfermedadesHormonales ?? false,
+      detalleEnfermedadesHormonales:
+        anamnesis?.detalleEnfermedadesHormonales ?? undefined,
+      anticonceptivos: anamnesis?.anticonceptivos ?? false,
+      tieneImplantes: anamnesis?.tieneImplantes ?? false,
+      detalleImplante: anamnesis?.detalleImplante ?? undefined,
+      cirugias: anamnesis?.cirugias ?? [],
+      tomaAlcohol: anamnesis?.tomaAlcohol ?? false,
+      fuma: anamnesis?.fuma ?? false,
+      tomaSol: anamnesis?.tomaSol ?? false,
     },
   };
 }

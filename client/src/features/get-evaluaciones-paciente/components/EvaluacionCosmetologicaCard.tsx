@@ -23,6 +23,8 @@ import {
   FLACIDEZ_LABELS,
   FOTOTIPO_LABELS,
   GLOGAU_LABELS,
+  LESION_LABELS,
+  SENSIBILIDAD_LABELS,
   ZONA_LABELS,
   type EvaluacionCosmetologica,
 } from '../domain/evaluacion';
@@ -73,6 +75,11 @@ function EvaluationDetails({
         <Badge color="blue" variant="light">
           {BIOTIPO_LABELS[evaluacion.biotipoCutaneo]}
         </Badge>
+        {evaluacion.sensibilidadPiel && (
+          <Badge color="orange" variant="light">
+            {SENSIBILIDAD_LABELS[evaluacion.sensibilidadPiel]}
+          </Badge>
+        )}
       </Group>
 
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
@@ -104,6 +111,36 @@ function EvaluationDetails({
           ))}
         </Group>
       </Stack>
+
+      {evaluacion.lesionesPiel.length > 0 && (
+        <Stack gap="xs">
+          <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
+            Lesiones en la piel
+          </Text>
+          <Group gap="xs" wrap="wrap">
+            {evaluacion.lesionesPiel.map((lesion) => (
+              <Badge key={lesion} variant="outline" color="orange">
+                {LESION_LABELS[lesion] ?? lesion}
+              </Badge>
+            ))}
+          </Group>
+        </Stack>
+      )}
+
+      {evaluacion.objetivos.length > 0 && (
+        <Stack gap="xs">
+          <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
+            Objetivos
+          </Text>
+          <Group gap="xs" wrap="wrap">
+            {evaluacion.objetivos.map((objetivo) => (
+              <Badge key={objetivo} variant="light" color="teal">
+                {objetivo}
+              </Badge>
+            ))}
+          </Group>
+        </Stack>
+      )}
 
       {evaluacion.observaciones && (
         <>

@@ -73,6 +73,18 @@ public class EvaluacionCosmetologica extends BaseEntity {
     @Column(name = "zonas_a_tratar", columnDefinition = "jsonb", nullable = false)
     private List<ZonaTratamiento> zonasATratar;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "lesiones_piel", columnDefinition = "jsonb")
+    private List<LesionCutanea> lesionesPiel;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "sensibilidad_piel", length = 30)
+    private SensibilidadPiel sensibilidadPiel;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "objetivos", columnDefinition = "jsonb")
+    private List<String> objetivos;
+
     @Column(columnDefinition = "TEXT")
     private String observaciones;
 

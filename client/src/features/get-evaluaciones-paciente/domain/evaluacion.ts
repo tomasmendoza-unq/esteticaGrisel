@@ -5,6 +5,8 @@ import type {
   FototipoFitzpatrick,
   GradoAlteracion,
   GradoFlacidez,
+  LesionCutanea,
+  SensibilidadPiel,
   ZonaTratamiento,
 } from '../../../shared/evaluacion-api-contract';
 
@@ -14,6 +16,8 @@ export type {
   FototipoFitzpatrick,
   GradoAlteracion,
   GradoFlacidez,
+  LesionCutanea,
+  SensibilidadPiel,
   ZonaTratamiento,
 };
 
@@ -29,6 +33,9 @@ export interface EvaluacionCosmetologica {
   gradoFlacidez: GradoFlacidez;
   zonasATratar: ZonaTratamiento[];
   observaciones?: string;
+  lesionesPiel: LesionCutanea[];
+  sensibilidadPiel?: SensibilidadPiel;
+  objetivos: string[];
 }
 
 export interface EvaluacionOption<TValue extends string = string> {
@@ -91,8 +98,11 @@ export const GLOGAU_LABELS: Record<EscalaGlogau, string> = {
 
 export const BIOTIPO_OPTIONS: readonly EvaluacionOption<BiotipoCutaneo>[] = [
   { value: 'EUDERMICA', label: 'Normal / Eudérmica' },
+  { value: 'SECA_HIDRATADA', label: 'Seca hidratada' },
   { value: 'SECA_ALIPICA', label: 'Seca alípica' },
   { value: 'SECA_DESHIDRATADA', label: 'Seca deshidratada' },
+  { value: 'SEBORREICA_HIDRATADA', label: 'Seborreica hidratada' },
+  { value: 'SEBORREICA_DESHIDRATADA', label: 'Seborreica deshidratada' },
   { value: 'GRASA_SEBORREICA', label: 'Grasa seborreica' },
   { value: 'GRASA_DESHIDRATADA', label: 'Grasa deshidratada' },
   { value: 'GRASA_ASFICTICA', label: 'Grasa asfíctica' },
@@ -102,13 +112,92 @@ export const BIOTIPO_OPTIONS: readonly EvaluacionOption<BiotipoCutaneo>[] = [
 
 export const BIOTIPO_LABELS: Record<BiotipoCutaneo, string> = {
   EUDERMICA: 'Normal / Eudérmica',
+  SECA_HIDRATADA: 'Seca hidratada',
   SECA_ALIPICA: 'Seca alípica',
   SECA_DESHIDRATADA: 'Seca deshidratada',
+  SEBORREICA_HIDRATADA: 'Seborreica hidratada',
+  SEBORREICA_DESHIDRATADA: 'Seborreica deshidratada',
   GRASA_SEBORREICA: 'Grasa seborreica',
   GRASA_DESHIDRATADA: 'Grasa deshidratada',
   GRASA_ASFICTICA: 'Grasa asfíctica',
   MIXTA: 'Mixta',
   SENSIBLE: 'Sensible / Reactiva',
+};
+
+export const SENSIBILIDAD_OPTIONS: readonly EvaluacionOption<SensibilidadPiel>[] = [
+  { value: 'PIEL_SENSIBLE', label: 'Piel sensible' },
+  { value: 'PIEL_SENSIBILIZADA', label: 'Piel sensibilizada' },
+];
+
+export const SENSIBILIDAD_LABELS: Record<SensibilidadPiel, string> = {
+  PIEL_SENSIBLE: 'Piel sensible',
+  PIEL_SENSIBILIZADA: 'Piel sensibilizada',
+};
+
+export const LESION_GROUPS: readonly EvaluacionOptionGroup<LesionCutanea>[] = [
+  {
+    label: 'Acné y cicatrices',
+    options: [
+      { value: 'ACNE', label: 'Acné' },
+      { value: 'CICATRIZ_HIPERTROFICA', label: 'Cicatriz hipertrófica' },
+      { value: 'CICATRIZ_ATROFICA', label: 'Cicatriz atrófica' },
+      { value: 'CICATRIZ_QUELOIDE', label: 'Cicatriz queloide' },
+      { value: 'COMEDONES', label: 'Comedones' },
+      { value: 'PAPULAS', label: 'Pápulas' },
+      { value: 'PUSTULAS', label: 'Pústulas' },
+      { value: 'MILIUM', label: 'Milium' },
+      { value: 'NODULOS', label: 'Nódulos' },
+    ],
+  },
+  {
+    label: 'Otras lesiones',
+    options: [
+      { value: 'NEVO', label: 'Nevo' },
+      { value: 'DERMATITIS', label: 'Dermatitis' },
+      { value: 'ULCERAS', label: 'Úlceras' },
+      { value: 'HIPERQUERATOSIS', label: 'Hiperqueratosis' },
+      { value: 'HIPOQUERATOSIS', label: 'Hipoqueratosis' },
+      { value: 'PSORIASIS', label: 'Psoriasis' },
+      { value: 'VERRUGAS', label: 'Verrugas' },
+      { value: 'MELASMA', label: 'Melasma' },
+      { value: 'ALOPECIA', label: 'Alopecia' },
+      { value: 'HIRSUTISMO', label: 'Hirsutismo' },
+      { value: 'VITILIGO', label: 'Vitiligo' },
+      { value: 'DESCAMACIONES', label: 'Descamaciones' },
+      { value: 'PETEQUIAS', label: 'Petequias' },
+      { value: 'HEMATOMAS', label: 'Hematomas' },
+      { value: 'FLACIDEZ_TISULAR', label: 'Flaccidez tisular' },
+      { value: 'FLACIDEZ_MUSCULAR', label: 'Flaccidez muscular' },
+    ],
+  },
+];
+
+export const LESION_LABELS: Record<LesionCutanea, string> = {
+  ACNE: 'Acné',
+  CICATRIZ_HIPERTROFICA: 'Cicatriz hipertrófica',
+  CICATRIZ_ATROFICA: 'Cicatriz atrófica',
+  CICATRIZ_QUELOIDE: 'Cicatriz queloide',
+  COMEDONES: 'Comedones',
+  PAPULAS: 'Pápulas',
+  PUSTULAS: 'Pústulas',
+  MILIUM: 'Milium',
+  NODULOS: 'Nódulos',
+  NEVO: 'Nevo',
+  DERMATITIS: 'Dermatitis',
+  ULCERAS: 'Úlceras',
+  HIPERQUERATOSIS: 'Hiperqueratosis',
+  HIPOQUERATOSIS: 'Hipoqueratosis',
+  PSORIASIS: 'Psoriasis',
+  VERRUGAS: 'Verrugas',
+  MELASMA: 'Melasma',
+  ALOPECIA: 'Alopecia',
+  HIRSUTISMO: 'Hirsutismo',
+  VITILIGO: 'Vitiligo',
+  DESCAMACIONES: 'Descamaciones',
+  PETEQUIAS: 'Petequias',
+  HEMATOMAS: 'Hematomas',
+  FLACIDEZ_TISULAR: 'Flaccidez tisular',
+  FLACIDEZ_MUSCULAR: 'Flaccidez muscular',
 };
 
 export const ALTERACION_OPTIONS: readonly EvaluacionOption<GradoAlteracion>[] = [
@@ -187,6 +276,9 @@ export function toEvaluacionDomain(
     gradoFlacidez: dto.gradoFlacidez,
     zonasATratar: dto.zonasATratar,
     observaciones: dto.observaciones ?? undefined,
+    lesionesPiel: dto.lesionesPiel ?? [],
+    sensibilidadPiel: dto.sensibilidadPiel ?? undefined,
+    objetivos: dto.objetivos ?? [],
   };
 }
 

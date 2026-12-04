@@ -35,6 +35,11 @@ export function toCreateEvaluacionApiRequest(
       : {}),
     gradoFlacidez: requireSelection(values.gradoFlacidez, 'El grado de flacidez'),
     zonasATratar: [...values.zonasATratar],
+    lesionesPiel: [...values.lesionesPiel],
+    ...(values.sensibilidadPiel
+      ? { sensibilidadPiel: values.sensibilidadPiel }
+      : {}),
+    objetivos: values.objetivos.map((objetivo) => objetivo.trim()).filter(Boolean),
     ...(observaciones ? { observaciones } : {}),
   };
 }

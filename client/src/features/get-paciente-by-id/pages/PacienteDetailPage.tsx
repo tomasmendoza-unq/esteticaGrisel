@@ -39,6 +39,52 @@ function formatFechaNacimiento(value?: string): string {
     return year && month && day ? `${day}/${month}/${year}` : value;
 }
 
+function calculateAge(value?: string): number | undefined {
+    if (!value) {
+        return undefined;
+    }
+
+    const [year, month, day] = value.split("-").map(Number);
+    if (!year || !month || !day) {
+        return undefined;
+    }
+
+    const today = new Date();
+    const birthdayHasPassed =
+        today.getMonth() + 1 > month ||
+        (today.getMonth() + 1 === month && today.getDate() >= day);
+    const age =
+        today.getFullYear() - year - (birthdayHasPassed ? 0 : 1);
+
+    return age >= 0 ? age : undefined;
+}
+
+function DetailField({
+    label,
+    value,
+}: {
+    label: string;
+    value: string;
+}) {
+    return (
+        <div>
+            <Text
+                size="xs"
+                c="dimmed"
+                tt="uppercase"
+                fw={600}
+            >
+                {label}
+            </Text>
+            <Text size="sm">{value}</Text>
+        </div>
+    );
+}
+
+function listValue(values: string[], emptyValue: string): string {
+    return values.length > 0 ? values.join(", ") : emptyValue;
+}
+
 export function PacienteDetailPage() {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
@@ -88,6 +134,15 @@ export function PacienteDetailPage() {
     }
 
     const { anamnesis } = paciente;
+    const edad = calculateAge(paciente.fechaNacimiento);
+    const embarazoYLactancia = [
+        anamnesis.embarazo && "Embarazo",
+        anamnesis.lactancia && "Lactancia",
+        !anamnesis.embarazo &&
+            !anamnesis.lactancia &&
+            anamnesis.embarazoOLactancia &&
+            "Embarazo / Lactancia (dato anterior)",
+    ].filter(Boolean);
 
     return (
         <Stack gap="md">
@@ -157,15 +212,26 @@ export function PacienteDetailPage() {
                                 Tel: {paciente.telefono}
                             </Text>
                         </div>
-                        {anamnesis.embarazoOLactancia && (
-                            <Badge
-                                color="red"
-                                size="lg"
-                                leftSection={<IconAlertTriangle size={14} />}
-                            >
-                                Embarazo / Lactancia
-                            </Badge>
-                        )}
+                        <Group gap="xs" wrap="wrap">
+                            {embarazoYLactancia.length > 0 && (
+                                <Badge
+                                    color="red"
+                                    size="lg"
+                                    leftSection={<IconAlertTriangle size={14} />}
+                                >
+                                    {embarazoYLactancia.join(" / ")}
+                                </Badge>
+                            )}
+                            {anamnesis.tieneImplantes && (
+                                <Badge
+                                    color="orange"
+                                    size="lg"
+                                    leftSection={<IconAlertTriangle size={14} />}
+                                >
+                                    Implantes: Sí — {anamnesis.detalleImplante || "sin detalle"}
+                                </Badge>
+                            )}
+                        </Group>
                     </Group>
 
                     <Divider
@@ -173,59 +239,31 @@ export function PacienteDetailPage() {
                         labelPosition="left"
                     />
 
-                    <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }}>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Email
-                            </Text>
-                            <Text size="sm">
-                                {paciente.email || "No registrado"}
-                            </Text>
-                        </div>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Fecha de nacimiento
-                            </Text>
-                            <Text size="sm">
-                                {formatFechaNacimiento(paciente.fechaNacimiento)}
-                            </Text>
-                        </div>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Ocupación
-                            </Text>
-                            <Text size="sm">
-                                {paciente.ocupacion || "No registrada"}
-                            </Text>
-                        </div>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Profesional tratante
-                            </Text>
-                            <Text size="sm">
-                                {paciente.profesionalTratante || "No registrado"}
-                            </Text>
-                        </div>
+                    <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
+                        <DetailField
+                            label="Email"
+                            value={paciente.email || "No registrado"}
+                        />
+                        <DetailField
+                            label="Fecha de nacimiento"
+                            value={formatFechaNacimiento(paciente.fechaNacimiento)}
+                        />
+                        <DetailField
+                            label="Edad"
+                            value={edad === undefined ? "No calculable" : `${edad} años`}
+                        />
+                        <DetailField
+                            label="Ocupación"
+                            value={paciente.ocupacion || "No registrada"}
+                        />
+                        <DetailField
+                            label="Domicilio"
+                            value={paciente.domicilio || "No registrado"}
+                        />
+                        <DetailField
+                            label="Profesional tratante"
+                            value={paciente.profesionalTratante || "No registrado"}
+                        />
                     </SimpleGrid>
 
                     <div>
@@ -248,80 +286,112 @@ export function PacienteDetailPage() {
                     />
 
                     <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Alergias
-                            </Text>
-                            <Text size="sm">
-                                {anamnesis.alergias.length > 0
-                                    ? anamnesis.alergias.join(", ")
-                                    : "Ninguna declarada"}
-                            </Text>
-                        </div>
-                        {anamnesis.detalleAlergias && (
-                            <div>
-                                <Text
-                                    size="xs"
-                                    c="dimmed"
-                                    tt="uppercase"
-                                    fw={600}
-                                >
-                                    Detalle de alergias
-                                </Text>
-                                <Text size="sm">{anamnesis.detalleAlergias}</Text>
-                            </div>
-                        )}
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Medicación actual
-                            </Text>
-                            <Text size="sm">
-                                {anamnesis.tomaMedicacion
+                        <DetailField
+                            label="Alergias"
+                            value={listValue(anamnesis.alergias, "Ninguna declarada")}
+                        />
+                        <DetailField
+                            label="Detalle de alergias"
+                            value={anamnesis.detalleAlergias || "Sin detalle"}
+                        />
+                        <DetailField
+                            label="Medicación actual"
+                            value={
+                                anamnesis.tomaMedicacion
                                     ? anamnesis.detalleMedicacion ||
                                       "Sí, sin detalle registrado"
-                                    : "No declarada"}
-                            </Text>
-                        </div>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Antecedentes médicos
-                            </Text>
-                            <Text size="sm">
-                                {anamnesis.antecedentesMedicos.length > 0
-                                    ? anamnesis.antecedentesMedicos.join(", ")
-                                    : "Ninguno declarado"}
-                            </Text>
-                        </div>
-                        <div>
-                            <Text
-                                size="xs"
-                                c="dimmed"
-                                tt="uppercase"
-                                fw={600}
-                            >
-                                Marcapasos / prótesis metálicas
-                            </Text>
-                            <Text size="sm">
-                                {anamnesis.usaMarcapasosOProtesisMetalicas
-                                    ? "Sí"
-                                    : "No"}
-                            </Text>
-                        </div>
+                                    : "No declarada"
+                            }
+                        />
+                        <DetailField
+                            label="Antecedentes médicos"
+                            value={listValue(
+                                anamnesis.antecedentesMedicos,
+                                "Ninguno declarado",
+                            )}
+                        />
+                        <DetailField
+                            label="Tratamientos anteriores"
+                            value={listValue(
+                                anamnesis.tratamientosAnteriores,
+                                "Ninguno registrado",
+                            )}
+                        />
+                        <DetailField
+                            label="Diabetes"
+                            value={anamnesis.diabetes ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Cáncer"
+                            value={anamnesis.cancer ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="COVID"
+                            value={
+                                anamnesis.covid
+                                    ? anamnesis.secuelasCovid || "Sí, sin secuelas detalladas"
+                                    : "No"
+                            }
+                        />
+                        <DetailField
+                            label="Embarazo"
+                            value={anamnesis.embarazo ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Lactancia"
+                            value={anamnesis.lactancia ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Marcapasos"
+                            value={anamnesis.marcapasos ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Enfermedades hormonales"
+                            value={
+                                anamnesis.enfermedadesHormonales
+                                    ? anamnesis.detalleEnfermedadesHormonales ||
+                                      "Sí, sin detalle"
+                                    : "No"
+                            }
+                        />
+                        <DetailField
+                            label="Anticonceptivos"
+                            value={anamnesis.anticonceptivos ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Implantes"
+                            value={
+                                anamnesis.tieneImplantes
+                                    ? anamnesis.detalleImplante || "Sí, sin detalle"
+                                    : "No"
+                            }
+                        />
+                        <DetailField
+                            label="Cirugías"
+                            value={listValue(anamnesis.cirugias, "Ninguna registrada")}
+                        />
+                        <DetailField
+                            label="Toma alcohol"
+                            value={anamnesis.tomaAlcohol ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Fuma"
+                            value={anamnesis.fuma ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Toma sol"
+                            value={anamnesis.tomaSol ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Dato anterior: embarazo o lactancia"
+                            value={anamnesis.embarazoOLactancia ? "Sí" : "No"}
+                        />
+                        <DetailField
+                            label="Dato anterior: marcapasos o prótesis metálicas"
+                            value={
+                                anamnesis.usaMarcapasosOProtesisMetalicas ? "Sí" : "No"
+                            }
+                        />
                     </SimpleGrid>
                 </Stack>
             </Card>

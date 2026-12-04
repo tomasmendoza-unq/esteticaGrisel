@@ -36,6 +36,10 @@ public record PacienteRequestDTO(
         @BlankToNull
         String ocupacion,
 
+        @Size(max = 250)
+        @BlankToNull
+        String domicilio,
+
         @Size(max = 120)
         @BlankToNull
         String profesionalTratante,
@@ -49,6 +53,7 @@ public record PacienteRequestDTO(
                         .telefono(telefono())
                         .email(email())
                         .ocupacion(ocupacion())
+                        .domicilio(domicilio())
                         .profesionalTratante(profesionalTratante())
                         .anamnesis(anamnesis())
                         .build();
