@@ -43,7 +43,24 @@ public class FixturePaciente implements Fixture<Paciente, Paciente.PacienteBuild
                         null,
                         false,
                         false,
-                        "Piel sensible"
+                        "Piel sensible",
+                        List.of(),
+                        false,
+                        false,
+                        false,
+                        null,
+                        false,
+                        false,
+                        false,
+                        false,
+                        null,
+                        false,
+                        false,
+                        null,
+                        List.of(),
+                        false,
+                        false,
+                        false
                 ));
 
         customizer.accept(builder);

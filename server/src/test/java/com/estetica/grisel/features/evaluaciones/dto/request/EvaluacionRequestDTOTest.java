@@ -5,6 +5,8 @@ import com.estetica.grisel.features.evaluaciones.domain.EscalaGlogau;
 import com.estetica.grisel.features.evaluaciones.domain.FototipoFitzpatrick;
 import com.estetica.grisel.features.evaluaciones.domain.GradoAlteracion;
 import com.estetica.grisel.features.evaluaciones.domain.GradoFlacidez;
+import com.estetica.grisel.features.evaluaciones.domain.LesionCutanea;
+import com.estetica.grisel.features.evaluaciones.domain.SensibilidadPiel;
 import com.estetica.grisel.features.evaluaciones.domain.ZonaTratamiento;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -31,6 +33,9 @@ class EvaluacionRequestDTOTest {
                 null,
                 null,
                 List.of(),
+                null,
+                null,
+                null,
                 null
         );
 
@@ -61,9 +66,15 @@ class EvaluacionRequestDTOTest {
                 null,
                 GradoFlacidez.SIN_FLACIDEZ,
                 List.of(ZonaTratamiento.FRENTE),
-                null
+                null,
+                List.of(LesionCutanea.ACNE),
+                SensibilidadPiel.PIEL_SENSIBILIZADA,
+                List.of("Hidratación")
         );
 
         assertEquals(LocalDate.now(), request.toModel().getFechaEvaluacion());
+        assertEquals(List.of(LesionCutanea.ACNE), request.toModel().getLesionesPiel());
+        assertEquals(SensibilidadPiel.PIEL_SENSIBILIZADA, request.toModel().getSensibilidadPiel());
+        assertEquals(List.of("Hidratación"), request.toModel().getObjetivos());
     }
 }

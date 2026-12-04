@@ -13,6 +13,7 @@ export function toCreatePacienteApiRequest(
         fechaNacimiento: values.fechaNacimiento ?? "",
         email: values.email.trim(),
         ocupacion: values.ocupacion.trim() || undefined,
+        domicilio: values.domicilio.trim() || undefined,
         profesionalTratante: values.profesionalTratante.trim() || undefined,
         anamnesis: {
             antecedentesMedicos: anamnesis.antecedentesMedicos,
@@ -30,6 +31,33 @@ export function toCreatePacienteApiRequest(
                 anamnesis.usaMarcapasosOProtesisMetalicas,
             observacionesGenerales:
                 anamnesis.observacionesGenerales.trim() || undefined,
+            tratamientosAnteriores: anamnesis.tratamientosAnteriores
+                .map((item) => item.trim())
+                .filter(Boolean),
+            diabetes: anamnesis.diabetes,
+            cancer: anamnesis.cancer,
+            covid: anamnesis.covid,
+            secuelasCovid: anamnesis.covid
+                ? anamnesis.secuelasCovid.trim() || undefined
+                : undefined,
+            embarazo: anamnesis.embarazo,
+            lactancia: anamnesis.lactancia,
+            marcapasos: anamnesis.marcapasos,
+            enfermedadesHormonales: anamnesis.enfermedadesHormonales,
+            detalleEnfermedadesHormonales: anamnesis.enfermedadesHormonales
+                ? anamnesis.detalleEnfermedadesHormonales.trim() || undefined
+                : undefined,
+            anticonceptivos: anamnesis.anticonceptivos,
+            tieneImplantes: anamnesis.tieneImplantes,
+            detalleImplante: anamnesis.tieneImplantes
+                ? anamnesis.detalleImplante.trim() || null
+                : null,
+            cirugias: anamnesis.cirugias
+                .map((item) => item.trim())
+                .filter(Boolean),
+            tomaAlcohol: anamnesis.tomaAlcohol,
+            fuma: anamnesis.fuma,
+            tomaSol: anamnesis.tomaSol,
         },
     };
 }
