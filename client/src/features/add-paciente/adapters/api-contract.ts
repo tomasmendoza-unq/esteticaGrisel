@@ -10,6 +10,7 @@ export interface CreatePacienteApiRequest {
     fechaNacimiento: string;
     email: string;
     ocupacion?: string;
+    domicilio?: string;
     profesionalTratante?: string;
     anamnesis: AnamnesisApiRequest;
 }

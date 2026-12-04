@@ -33,6 +33,7 @@ export function ModalEditPaciente({
         email: paciente.email ?? '',
         fechaNacimiento: paciente.fechaNacimiento ?? null,
         ocupacion: paciente.ocupacion ?? '',
+        domicilio: paciente.domicilio ?? '',
         profesionalTratante: paciente.profesionalTratante ?? '',
         anamnesis: {
           antecedentesMedicos: paciente.anamnesis.antecedentesMedicos,
@@ -45,6 +46,25 @@ export function ModalEditPaciente({
             paciente.anamnesis.usaMarcapasosOProtesisMetalicas,
           observacionesGenerales:
             paciente.anamnesis.observacionesGenerales ?? '',
+          tratamientosAnteriores: paciente.anamnesis.tratamientosAnteriores,
+          diabetes: paciente.anamnesis.diabetes,
+          cancer: paciente.anamnesis.cancer,
+          covid: paciente.anamnesis.covid,
+          secuelasCovid: paciente.anamnesis.secuelasCovid ?? '',
+          embarazo: paciente.anamnesis.embarazo,
+          lactancia: paciente.anamnesis.lactancia,
+          marcapasos: paciente.anamnesis.marcapasos,
+          enfermedadesHormonales:
+            paciente.anamnesis.enfermedadesHormonales,
+          detalleEnfermedadesHormonales:
+            paciente.anamnesis.detalleEnfermedadesHormonales ?? '',
+          anticonceptivos: paciente.anamnesis.anticonceptivos,
+          tieneImplantes: paciente.anamnesis.tieneImplantes,
+          detalleImplante: paciente.anamnesis.detalleImplante ?? '',
+          cirugias: paciente.anamnesis.cirugias,
+          tomaAlcohol: paciente.anamnesis.tomaAlcohol,
+          fuma: paciente.anamnesis.fuma,
+          tomaSol: paciente.anamnesis.tomaSol,
         },
       }
     : undefined;

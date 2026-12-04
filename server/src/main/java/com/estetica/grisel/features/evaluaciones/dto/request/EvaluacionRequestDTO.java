@@ -6,6 +6,8 @@ import com.estetica.grisel.features.evaluaciones.domain.EvaluacionCosmetologica;
 import com.estetica.grisel.features.evaluaciones.domain.FototipoFitzpatrick;
 import com.estetica.grisel.features.evaluaciones.domain.GradoAlteracion;
 import com.estetica.grisel.features.evaluaciones.domain.GradoFlacidez;
+import com.estetica.grisel.features.evaluaciones.domain.LesionCutanea;
+import com.estetica.grisel.features.evaluaciones.domain.SensibilidadPiel;
 import com.estetica.grisel.features.evaluaciones.domain.ZonaTratamiento;
 import com.estetica.grisel.shared.annotations.BlankToNull;
 import jakarta.validation.constraints.NotEmpty;
@@ -43,7 +45,13 @@ public record EvaluacionRequestDTO(
         List<@NotNull(message = "Las zonas seleccionadas no pueden ser nulas") ZonaTratamiento> zonasATratar,
 
         @BlankToNull
-        String observaciones
+        String observaciones,
+
+        List<@NotNull(message = "Las lesiones seleccionadas no pueden ser nulas") LesionCutanea> lesionesPiel,
+
+        SensibilidadPiel sensibilidadPiel,
+
+        List<@NotNull(message = "Los objetivos no pueden ser nulos") String> objetivos
 ) {
 
     public EvaluacionCosmetologica toModel() {
@@ -56,6 +64,9 @@ public record EvaluacionRequestDTO(
                 .detalleAlteracion(detalleAlteracion)
                 .gradoFlacidez(gradoFlacidez)
                 .zonasATratar(zonasATratar == null ? null : List.copyOf(zonasATratar))
+                .lesionesPiel(lesionesPiel == null ? List.of() : List.copyOf(lesionesPiel))
+                .sensibilidadPiel(sensibilidadPiel)
+                .objetivos(objetivos == null ? List.of() : List.copyOf(objetivos))
                 .observaciones(observaciones)
                 .build();
     }

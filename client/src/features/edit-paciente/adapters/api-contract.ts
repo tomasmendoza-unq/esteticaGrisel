@@ -10,6 +10,7 @@ export interface UpdatePacienteApiRequest {
   email?: string;
   fechaNacimiento?: string;
   ocupacion?: string;
+  domicilio?: string;
   profesionalTratante?: string;
   anamnesis: AnamnesisApiRequest;
 }

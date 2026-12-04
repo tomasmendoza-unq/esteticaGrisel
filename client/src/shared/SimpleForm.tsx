@@ -15,7 +15,12 @@ import {
   Text,
   TextInput,
 } from '@mantine/core';
-import { useForm, type FormValidateInput, type LooseKeys } from '@mantine/form';
+import {
+  useForm,
+  type FormValidateInput,
+  type LooseKeys,
+  type UseFormReturnType,
+} from '@mantine/form';
 import { DateInput as MantineDateInput } from '@mantine/dates';
 import { notifyHandler } from './notifyHandler';
 
@@ -50,6 +55,9 @@ export interface SimpleFormField<TValues extends Record<string, any>> {
   clearable?: boolean;
   data?: readonly SimpleFormOption[];
   groups?: readonly SimpleFormOptionGroup[];
+  onFalse?: (
+    form: Pick<UseFormReturnType<TValues>, 'setFieldValue' | 'clearFieldError'>,
+  ) => void;
   descriptionByValue?: Record<string, string>;
   valueFormat?: string;
   maxDate?: Date | string;
@@ -153,7 +161,21 @@ export function SimpleForm<
               <Fragment key={String(field.name)}>
                 {field.section && field.section !== previousSection && (
                   <Grid.Col span={12}>
-                    <Divider label={field.section} labelPosition="left" />
+                    <Divider
+                      label={
+                        <Text
+                          size="sm"
+                          fw={700}
+                          c="pink.8"
+                          tt="uppercase"
+                        >
+                          {field.section}
+                        </Text>
+                      }
+                      labelPosition="left"
+                      color="pink.2"
+                      size="sm"
+                    />
                   </Grid.Col>
                 )}
                 <Grid.Col span={{ base: 12, sm: field.span ?? 6 }}>
@@ -253,9 +275,21 @@ export function SimpleForm<
                           ]).map((group) => (
                             <Stack key={group.label || 'options'} gap="xs">
                               {group.label && (
-                                <Text size="sm" fw={500}>
-                                  {group.label}
-                                </Text>
+                                <Divider
+                                  label={
+                                    <Text
+                                      size="sm"
+                                      fw={700}
+                                      c="pink.8"
+                                      tt="uppercase"
+                                    >
+                                      {group.label}
+                                    </Text>
+                                  }
+                                  labelPosition="left"
+                                  color="pink.2"
+                                  size="sm"
+                                />
                               )}
                               <Group gap="xs">
                                 {group.options.map((option) => (
@@ -280,6 +314,13 @@ export function SimpleForm<
                       label={field.label}
                       color="pink"
                       {...inputProps}
+                      onChange={(event) => {
+                        const checked = event.currentTarget.checked;
+                        inputProps.onChange(event);
+                        if (!checked) {
+                          field.onFalse?.(form);
+                        }
+                      }}
                     />
                   )}
                 </Grid.Col>

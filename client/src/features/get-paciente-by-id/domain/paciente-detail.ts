@@ -7,6 +7,23 @@ export interface PacienteAnamnesisDetail {
     embarazoOLactancia: boolean;
     usaMarcapasosOProtesisMetalicas: boolean;
     observacionesGenerales?: string;
+    tratamientosAnteriores: string[];
+    diabetes: boolean;
+    cancer: boolean;
+    covid: boolean;
+    secuelasCovid?: string;
+    embarazo: boolean;
+    lactancia: boolean;
+    marcapasos: boolean;
+    enfermedadesHormonales: boolean;
+    detalleEnfermedadesHormonales?: string;
+    anticonceptivos: boolean;
+    tieneImplantes: boolean;
+    detalleImplante?: string;
+    cirugias: string[];
+    tomaAlcohol: boolean;
+    fuma: boolean;
+    tomaSol: boolean;
 }
 
 export interface PacienteDetail {
@@ -19,6 +36,7 @@ export interface PacienteDetail {
     email?: string;
     fechaNacimiento?: string;
     ocupacion?: string;
+    domicilio?: string;
     profesionalTratante?: string;
     anamnesis: PacienteAnamnesisDetail;
 }

@@ -6,6 +6,8 @@ import com.estetica.grisel.features.evaluaciones.domain.EvaluacionCosmetologica;
 import com.estetica.grisel.features.evaluaciones.domain.FototipoFitzpatrick;
 import com.estetica.grisel.features.evaluaciones.domain.GradoAlteracion;
 import com.estetica.grisel.features.evaluaciones.domain.GradoFlacidez;
+import com.estetica.grisel.features.evaluaciones.domain.LesionCutanea;
+import com.estetica.grisel.features.evaluaciones.domain.SensibilidadPiel;
 import com.estetica.grisel.features.evaluaciones.domain.ZonaTratamiento;
 
 import java.time.LocalDate;
@@ -23,7 +25,10 @@ public record EvaluacionResponseDTO(
         String detalleAlteracion,
         GradoFlacidez gradoFlacidez,
         List<ZonaTratamiento> zonasATratar,
-        String observaciones
+        String observaciones,
+        List<LesionCutanea> lesionesPiel,
+        SensibilidadPiel sensibilidadPiel,
+        List<String> objetivos
 ) {
 
     public static EvaluacionResponseDTO from(EvaluacionCosmetologica evaluacion) {
@@ -38,7 +43,14 @@ public record EvaluacionResponseDTO(
                 evaluacion.getDetalleAlteracion(),
                 evaluacion.getGradoFlacidez(),
                 List.copyOf(evaluacion.getZonasATratar()),
-                evaluacion.getObservaciones()
+                evaluacion.getObservaciones(),
+                evaluacion.getLesionesPiel() == null
+                        ? List.of()
+                        : List.copyOf(evaluacion.getLesionesPiel()),
+                evaluacion.getSensibilidadPiel(),
+                evaluacion.getObjetivos() == null
+                        ? List.of()
+                        : List.copyOf(evaluacion.getObjetivos())
         );
     }
 }

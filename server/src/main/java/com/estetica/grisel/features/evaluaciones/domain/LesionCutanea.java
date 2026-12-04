@@ -1,0 +1,29 @@
+package com.estetica.grisel.features.evaluaciones.domain;
+
+public enum LesionCutanea {
+    ACNE,
+    CICATRIZ_HIPERTROFICA,
+    CICATRIZ_ATROFICA,
+    CICATRIZ_QUELOIDE,
+    COMEDONES,
+    PAPULAS,
+    PUSTULAS,
+    MILIUM,
+    NODULOS,
+    NEVO,
+    DERMATITIS,
+    ULCERAS,
+    HIPERQUERATOSIS,
+    HIPOQUERATOSIS,
+    PSORIASIS,
+    VERRUGAS,
+    MELASMA,
+    ALOPECIA,
+    HIRSUTISMO,
+    VITILIGO,
+    DESCAMACIONES,
+    PETEQUIAS,
+    HEMATOMAS,
+    FLACIDEZ_TISULAR,
+    FLACIDEZ_MUSCULAR
+}

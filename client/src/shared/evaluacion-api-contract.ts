@@ -10,13 +10,45 @@ export type EscalaGlogau = 'GRADO_I' | 'GRADO_II' | 'GRADO_III' | 'GRADO_IV';
 
 export type BiotipoCutaneo =
   | 'EUDERMICA'
+  | 'SECA_HIDRATADA'
   | 'SECA_ALIPICA'
   | 'SECA_DESHIDRATADA'
+  | 'SEBORREICA_HIDRATADA'
+  | 'SEBORREICA_DESHIDRATADA'
   | 'GRASA_SEBORREICA'
   | 'GRASA_DESHIDRATADA'
   | 'GRASA_ASFICTICA'
   | 'MIXTA'
   | 'SENSIBLE';
+
+export type SensibilidadPiel = 'PIEL_SENSIBLE' | 'PIEL_SENSIBILIZADA';
+
+export type LesionCutanea =
+  | 'ACNE'
+  | 'CICATRIZ_HIPERTROFICA'
+  | 'CICATRIZ_ATROFICA'
+  | 'CICATRIZ_QUELOIDE'
+  | 'COMEDONES'
+  | 'PAPULAS'
+  | 'PUSTULAS'
+  | 'MILIUM'
+  | 'NODULOS'
+  | 'NEVO'
+  | 'DERMATITIS'
+  | 'ULCERAS'
+  | 'HIPERQUERATOSIS'
+  | 'HIPOQUERATOSIS'
+  | 'PSORIASIS'
+  | 'VERRUGAS'
+  | 'MELASMA'
+  | 'ALOPECIA'
+  | 'HIRSUTISMO'
+  | 'VITILIGO'
+  | 'DESCAMACIONES'
+  | 'PETEQUIAS'
+  | 'HEMATOMAS'
+  | 'FLACIDEZ_TISULAR'
+  | 'FLACIDEZ_MUSCULAR';
 
 export type GradoAlteracion = 'SIN_ALTERACION' | 'LEVE' | 'MODERADO' | 'SEVERO';
 
@@ -50,6 +82,9 @@ export interface CreateEvaluacionApiRequest {
   gradoFlacidez: GradoFlacidez;
   zonasATratar: ZonaTratamiento[];
   observaciones?: string;
+  lesionesPiel: LesionCutanea[];
+  sensibilidadPiel?: SensibilidadPiel;
+  objetivos: string[];
 }
 
 export interface EvaluacionApiResponse {
@@ -64,6 +99,9 @@ export interface EvaluacionApiResponse {
   gradoFlacidez: GradoFlacidez;
   zonasATratar: ZonaTratamiento[];
   observaciones: string | null;
+  lesionesPiel: LesionCutanea[] | null;
+  sensibilidadPiel: SensibilidadPiel | null;
+  objetivos: string[] | null;
 }
 
 export interface EvaluacionApiErrorResponse {

@@ -42,6 +42,9 @@ public class Paciente extends BaseEntity {
     @Column(length = 120)
     private String ocupacion;
 
+    @Column(length = 250)
+    private String domicilio;
+
     @Column(name = "profesional_tratante", length = 120)
     private String profesionalTratante;
 
@@ -59,6 +62,7 @@ public class Paciente extends BaseEntity {
         this.telefono = pacienteUpdated.getTelefono();
         this.email = pacienteUpdated.getEmail();
         this.ocupacion = pacienteUpdated.getOcupacion();
+        this.domicilio = pacienteUpdated.getDomicilio();
         this.profesionalTratante = pacienteUpdated.getProfesionalTratante();
         this.anamnesis = pacienteUpdated.getAnamnesis();
     }
