@@ -36,9 +36,8 @@ export const datosPersonalesFields: SimpleFormField<PacienteFormValues>[] = [
   {
     name: 'email',
     type: 'email',
-    label: 'Email',
+    label: 'Email (opcional)',
     placeholder: 'paciente@email.com',
-    required: true,
   },
   {
     name: 'ocupacion',

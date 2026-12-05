@@ -8,7 +8,7 @@ export interface CreatePacienteApiRequest {
     apellido: string;
     telefono: string;
     fechaNacimiento: string;
-    email: string;
+    email?: string;
     ocupacion?: string;
     domicilio?: string;
     profesionalTratante?: string;
