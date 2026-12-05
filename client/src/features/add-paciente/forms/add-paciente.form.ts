@@ -52,7 +52,7 @@ export const addPacienteForm: SimpleFormDefinition<PacienteFormValues> = {
     fechaNacimiento: (value) =>
       !value ? 'La fecha de nacimiento es obligatoria' : null,
     email: (value) =>
-      !/^\S+@\S+\.\S+$/.test(value.trim())
+      value.trim() && !/^\S+@\S+\.\S+$/.test(value.trim())
         ? 'Ingresá un correo electrónico válido'
         : null,
     anamnesis: {
