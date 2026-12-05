@@ -11,7 +11,7 @@ export function toCreatePacienteApiRequest(
         apellido: values.apellido.trim(),
         telefono: values.telefono.trim(),
         fechaNacimiento: values.fechaNacimiento ?? "",
-        email: values.email.trim(),
+        email: values.email.trim() || undefined,
         ocupacion: values.ocupacion.trim() || undefined,
         domicilio: values.domicilio.trim() || undefined,
         profesionalTratante: values.profesionalTratante.trim() || undefined,
