@@ -1,0 +1,85 @@
+name: Backup Diario Neon PostgreSQL
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  backup:
+    name: Dump Neon DB y subir a Cloudflare R2
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Instalar cliente PostgreSQL 18 y AWS CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common awscli
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-18
+
+      - name: Validar secrets requeridos
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for var in NEON_DATABASE_URL R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_ENDPOINT R2_BUCKET; do
+            if [[ -z "${!var}" ]]; then
+              echo "::error::Falta configurar el secret $var en GitHub Actions"
+              exit 1
+            fi
+          done
+
+      - name: Generar dump comprimido de Neon
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TIMESTAMP=$(date -u +"%Y-%m-%d_%H-%M")
+          FILENAME="backup_${TIMESTAMP}.sql.gz"
+          echo "BACKUP_FILE=$FILENAME" >> "$GITHUB_ENV"
+
+          pg_dump "$DATABASE_URL" \
+            --no-owner \
+            --no-acl \
+            --clean \
+            --if-exists | gzip -9 > "$FILENAME"
+
+          if [[ ! -s "$FILENAME" ]]; then
+            echo "::error::El archivo de backup está vacío"
+            exit 1
+          fi
+
+          gzip -t "$FILENAME"
+          echo "Tamaño del backup generado: $(du -h "$FILENAME" | cut -f1)"
+
+      - name: Subir backup a Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          BACKUP_FILE: ${{ env.BACKUP_FILE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          aws s3 cp "$BACKUP_FILE" "s3://${R2_BUCKET}/backups/${BACKUP_FILE}" \
+            --endpoint-url "$R2_ENDPOINT" \
+            --only-show-errors
+          echo "Backup subido exitosamente a s3://${R2_BUCKET}/backups/${BACKUP_FILE}"
+
+      - name: Limpiar archivo temporal del runner
+        if: always()
+        shell: bash
+        run: rm -f -- backup_*.sql.gz
