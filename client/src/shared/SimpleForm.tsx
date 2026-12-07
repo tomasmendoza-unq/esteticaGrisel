@@ -17,11 +17,13 @@ import {
 } from '@mantine/core';
 import {
   useForm,
+  type FormErrors,
   type FormValidateInput,
   type LooseKeys,
   type UseFormReturnType,
 } from '@mantine/form';
 import { DateInput as MantineDateInput } from '@mantine/dates';
+import { notifications } from '@mantine/notifications';
 import { notifyHandler } from './notifyHandler';
 
 export type SimpleFormFieldType =
@@ -94,6 +96,56 @@ interface SimpleFormProps<
   onCancel?: () => void;
 }
 
+function getFieldLabel<TValues extends Record<string, any>>(
+  fieldName: string,
+  fields: SimpleFormField<TValues>[],
+): string {
+  const field = fields.find((candidate) => String(candidate.name) === fieldName);
+  if (field) {
+    return field.label;
+  }
+
+  const readableName = fieldName.split('.').at(-1) ?? fieldName;
+  return readableName
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/^./, (character) => character.toUpperCase());
+}
+
+function showValidationErrors<TValues extends Record<string, any>>(
+  errors: FormErrors,
+  fields: SimpleFormField<TValues>[],
+) {
+  const errorNames = Object.keys(errors);
+  const labels = errorNames.map((name) => getFieldLabel(name, fields));
+  const message =
+    labels.length === 1
+      ? `Falta completar el campo obligatorio: ${labels[0]}`
+      : `Faltan completar ${labels.length} campos obligatorios: ${labels.join(', ')}`;
+
+  notifications.show({
+    title: 'Revisá los campos del formulario',
+    message,
+    color: 'red',
+  });
+}
+
+function focusFirstInvalidField() {
+  requestAnimationFrame(() => {
+    const invalidField =
+      document.querySelector<HTMLElement>('[data-field-error="true"]');
+    if (!invalidField) {
+      return;
+    }
+
+    invalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const focusTarget =
+      invalidField.querySelector<HTMLElement>(
+        'input:not([type="hidden"]), textarea, button, [role="combobox"], [role="radio"], [role="checkbox"], [tabindex]:not([tabindex="-1"])',
+      ) ?? invalidField;
+    focusTarget.focus({ preventScroll: true });
+  });
+}
+
 export function SimpleForm<
   TValues extends Record<string, any>,
   TRequest,
@@ -112,33 +164,39 @@ export function SimpleForm<
     validate: definition.validate,
   });
 
-  const handleSubmit = form.onSubmit(async (values) => {
-    setIsSubmitting(true);
+  const handleSubmit = form.onSubmit(
+    async (values) => {
+      setIsSubmitting(true);
 
-    let response: TResponse;
-    try {
-      response = await onSubmit(adapter(values));
-    } catch (error: unknown) {
+      let response: TResponse;
+      try {
+        response = await onSubmit(adapter(values));
+      } catch (error: unknown) {
+        setIsSubmitting(false);
+        notifyHandler({
+          status: 'error',
+          error,
+          title: notificationMessages.errorTitle,
+          fallbackMessage: notificationMessages.errorFallbackMessage,
+        });
+        return;
+      }
+
       setIsSubmitting(false);
       notifyHandler({
-        status: 'error',
-        error,
-        title: notificationMessages.errorTitle,
-        fallbackMessage: notificationMessages.errorFallbackMessage,
+        status: 'success',
+        response,
+        title: notificationMessages.successTitle,
+        message: notificationMessages.successMessage,
       });
-      return;
-    }
-
-    setIsSubmitting(false);
-    notifyHandler({
-      status: 'success',
-      response,
-      title: notificationMessages.successTitle,
-      message: notificationMessages.successMessage,
-    });
-    form.reset();
-    onSuccess?.(response);
-  });
+      form.reset();
+      onSuccess?.(response);
+    },
+    (errors) => {
+      showValidationErrors(errors, definition.fields);
+      focusFirstInvalidField();
+    },
+  );
 
   const visibleFields = definition.fields.filter(
     (field) => !field.visibleWhen || field.visibleWhen(form.values),
@@ -156,6 +214,8 @@ export function SimpleForm<
             const selectedDescription =
               field.descriptionByValue?.[String(inputProps.value ?? '')];
             const previousSection = visibleFields[index - 1]?.section;
+            const hasFieldError =
+              form.errors[String(field.name)] !== undefined;
 
             return (
               <Fragment key={String(field.name)}>
@@ -178,7 +238,12 @@ export function SimpleForm<
                     />
                   </Grid.Col>
                 )}
-                <Grid.Col span={{ base: 12, sm: field.span ?? 6 }}>
+                <Grid.Col
+                  span={{ base: 12, sm: field.span ?? 6 }}
+                  data-field-error={hasFieldError ? 'true' : undefined}
+                  aria-invalid={hasFieldError || undefined}
+                  tabIndex={hasFieldError ? -1 : undefined}
+                >
                   {field.type === 'text' && (
                     <TextInput
                       label={field.label}
